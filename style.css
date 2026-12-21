@@ -3747,8 +3747,8 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 .kp-paths>.wrap{width:min(84%,1480px)}
 .kp-head{margin-bottom:var(--kp-deck)}
 .kp-head .title{font-size:clamp(46px,5.45vw,101px);letter-spacing:-.053em;line-height:1.01}
-.kp-head p,.kp-option p{font-weight:450;letter-spacing:-.016em;line-height:1.43;text-wrap:balance}
 .kp-head p{
+ font-weight:450;letter-spacing:-.016em;line-height:1.43;text-wrap:balance;
  max-width:39em;margin:1.18em auto 0;color:var(--paper);font-size:clamp(17px,1.3vw,23px)
 }
 .kp-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.26vw,24px)}
@@ -3758,13 +3758,17 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  padding:var(--kp-space) 9.3% calc(var(--kp-space) * .94);scroll-margin-block:18px
 }
 .kp-art{display:block;width:var(--kp-wide);max-width:100%;margin-bottom:calc(var(--kp-space) * 1.22)}
-.kp-option h3{font-size:clamp(25px,1.94vw,36px);font-weight:560;line-height:1.14;letter-spacing:-.04em}
-.kp-option p{
- font-size:clamp(16px,1.16vw,21px);color:#435164;max-width:25ch;margin:.78em auto 1.95em
+/* Match the portfolio grid titles and Visit site links. Descriptions share its note styles. */
+.kp-option h3{font-size:clamp(17px,2.2vw,25px);line-height:1.17;letter-spacing:-.05em}
+@media(min-width:1100px) and (max-width:1360px){
+ .kp-option h3{font-size:clamp(19px,1.75vw,23px)}
 }
-.kp-option strong{font-weight:640;color:var(--ink)}
-.kp-paths .link{align-self:center;font-weight:570;letter-spacing:-.02em}
-.kp-go{margin-top:auto;color:var(--blue);font-size:clamp(15px,1.05vw,19px)}
+@media(max-width:719px){
+ .kp-option h3{letter-spacing:-.04em}
+}
+.kp-option p{max-width:29ch;margin:.6em auto 1.95em}
+.kp-paths .link{align-self:center;font-weight:550;line-height:1.3}
+.kp-go{margin-top:auto;color:var(--blue);font-size:clamp(.875rem,1vw,1.06rem)}
 .kp-compare{display:flex;align-items:center;justify-content:center;gap:.95em;flex-wrap:wrap;margin-top:clamp(36px,3.45vw,68px);font-size:clamp(16px,1.08vw,20px);letter-spacing:-.016em}
 .kp-compare a{display:flex;min-height:44px}
 .kp-compare .link{color:var(--gold)}
@@ -3799,8 +3803,6 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  .kp-head p{max-width:34ch;font-size:16px;text-wrap:pretty}
  .kp-options{grid-template-columns:minmax(0,1fr);gap:20px}
  .kp-option{padding-inline:10%}
- .kp-option h3{font-size:clamp(23px,6vw,28px)}
- .kp-option p{margin-top:.6em}
  .kp-compare{flex-direction:column;gap:0;margin-top:30px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -3836,12 +3838,13 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 .kp-aside .mono{margin:0 0 1.27em}
 .kp-aside .title{font-size:clamp(46px,5.45vw,101px);letter-spacing:-.053em;line-height:1.01}
 .kp-read-head .link{white-space:nowrap;align-self:flex-end;margin-bottom:.27em}
-.kp-tool,.kp-aside p:not(.mono),.kp-answers p,.kp-brief,.kp-note{
+.kp-tool,.kp-aside p:not(.mono),.kp-answers p,.kp-brief,.kp-note,.kp-option p{
  font-size:clamp(16px,1.16vw,21px);line-height:1.43;color:#435164;font-weight:450;letter-spacing:-.016em;text-wrap:pretty
 }
 .kp-read-grid svg{width:1.1em;height:1.1em;transition:translate .5s var(--ease)}
 .kp-read-grid a:is(:hover,:focus-visible) svg{translate:2px -2px}
-.kp-note{display:block;font-size:clamp(14px,1.035vw,18px);line-height:1.36;max-width:35ch;margin:.5em 0 .18em;color:#47566a}
+.kp-note,.kp-option p{font-size:clamp(14px,1.035vw,18px);line-height:1.36;color:#47566a}
+.kp-note{display:block;max-width:35ch;margin:.5em 0 .18em}
 .kp-brief{max-width:55ch;margin:0 0 clamp(24px,3vw,50px);font-size:clamp(17px,1.38vw,24px)}
 .home .at-kicker:has(+.kp-brief){margin-bottom:clamp(16px,1.6vw,28px)}
 .kp-tool{display:block;max-width:48ch;margin-top:.84em;font-size:clamp(16px,1.29vw,22px)}
@@ -3913,12 +3916,12 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  .kp-answers p,.kp-aside p:not(.mono){font-size:16px}
  .kp-answers summary{font-size:clamp(20px,4.96vw,25px);gap:12px}
  .kp-answers summary span{width:33px;height:33px}
- .kp-note{font-size:14px}
+ .kp-note,.kp-option p{font-size:14px}
  .kp-brief{font-size:16px}
  .kp-tool{margin-top:.5em;max-width:39ch}
 }
 @media(max-width:600px){
- .kp-note{font-size:13.5px;line-height:1.33}
+ .kp-note,.kp-option p{font-size:13.5px;line-height:1.33}
  .kp-read-grid a{font-size:20px;padding:18px}
 }
 /* KomQuest homepage features */
