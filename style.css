@@ -4204,3 +4204,206 @@ svg.q-ink[aria-hidden="true"],.at-art[aria-hidden="true"],.work-sweep[aria-hidde
   .detail .tabs label{padding-inline:1em}
   .detail .exit{top:9px;right:10px}
 }
+
+/* Standalone strip. The centred content leaves both sides free for photography. */
+.cq-ai {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3rem, 5.6vw, 5.5rem) clamp(2rem, 4.4vw, 4.5rem);
+  background: var(--q-navy, #0c1b40);
+  color: white;
+  text-align: center;
+}
+.cq-ai .cq-ai-inner { position: relative; z-index: 1; max-width: 29rem; }
+.cq-ai .cq-ai-inner h2 {
+  color: white;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 530;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.cq-ai .cq-ai-inner h2 span { display: block; }
+.cq-ai .cq-ai-providers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --ask-gap:clamp(.375rem,1vw,.75rem);
+  gap:var(--ask-gap);
+  align-items:start;
+  margin-top: clamp(1.4rem, 2.1vw, 2rem);
+}
+.cq-ai .cq-ai-pill,
+.cq-ai .cq-ai-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.32em, 1.5vw, .55em);
+  min-height: clamp(2.75rem, 3.9vw, 3.25rem);
+  padding: .6em .25em;
+  border-radius: 999px;
+  background: #eaf3ff;
+  color: var(--q-navy, #0c1b40);
+  font-size: clamp(.8125rem, 3.8vw, 1.0625rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -.018em;
+  transition: background-color .2s, color .2s;
+}
+.cq-ai .cq-ai-pill svg { width: 1.18em; height: 1.18em; }
+.cq-ai .cq-ai-chatgpt { width:1.42em; height:1.42em; flex:none; object-fit:contain }
+.cq-ai .cq-ai-claude { color: #bf4c28; }
+.cq-ai .cq-ai-gemini { color: #265edf; }
+.cq-ai .cq-ai-help {
+  min-height: 2.75rem;
+  margin-top: .25rem;
+  padding-inline: .625rem;
+  border-radius: .4rem;
+  font-size: .875rem;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: #c4d4ec;
+  text-decoration: underline;
+  text-decoration-color: #c4d4ec7a;
+  text-underline-offset: .22em;
+}
+.cq-ai :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.cq-ai .cq-ai-pill:is(:hover, :focus-visible, :active) { background: white; color: var(--blue); }
+.cq-ai .cq-ai-help:is(:hover, :focus-visible) { color: white; text-decoration-color: currentColor; }
+
+.cq-ai details{min-width:0;padding:0;border:none}
+.cq-ai summary {list-style:none;cursor:pointer}
+.cq-ai summary::-webkit-details-marker {display:none}
+.cq-ai summary::after {content:none}
+.cq-ai .cq-ai-help {display:inline-flex;align-items:center}
+.cq-ai .cq-ai-providers>details>.cq-ai-pill {width:100%}
+.cq-ai details[open]>.cq-ai-pill {background:var(--blue);color:white}
+.cq-ai details[open] .cq-ai-gemini {color:white}
+@media (min-width:19.501rem) {
+  .cq-ai .cq-ai-providers>a {grid-row:1;grid-column:1;z-index:1}
+  .cq-ai .cq-ai-providers>a:nth-child(2) {grid-column:2}
+  .cq-ai .cq-ai-providers>details {grid-column:1/-1;grid-row:1}
+  .cq-ai .cq-ai-providers>details>.cq-ai-pill {width:calc((100% - 2 * var(--ask-gap)) / 3);display:flex;margin-inline-start:auto}
+}
+.cq-ai .cq-ai-dialog {
+  margin-top:1rem;
+  width:100%;
+  padding:clamp(1.1rem,3vw,1.55rem);
+  border:0;
+  border-radius:1.2rem;
+  background:white;
+  color:var(--ink);
+  text-align:left;
+}
+.cq-ai .cq-ai-dialog :focus-visible { outline-color: var(--blue); }
+.cq-ai .cq-ai-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.cq-ai .cq-ai-head h3 {
+  font-size: clamp(1.375rem, 5vw, 1.75rem);
+  font-weight: 570;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.cq-ai .cq-ai-dialog p {
+  margin: .75rem 0 1rem;
+  color: #405066;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+}
+.cq-ai .cq-ai-dialog textarea {
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  min-height: 7rem;
+  max-height: 18rem;
+  resize: vertical;
+  padding: .8rem 1rem;
+  border: 1px solid #bdcfe4;
+  border-radius: .8rem;
+  background: #f3f7fc;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.cq-ai .cq-ai-open {
+  margin-top: 1.25rem;
+  padding-inline: 1.35em;
+  background: var(--blue);
+  color: white;
+  font-size: 1rem;
+}
+.cq-ai .cq-ai-open:is(:hover, :focus-visible) { background: var(--q-navy, #0c1b40); }
+@media (max-width: 19.5rem) {
+  .cq-ai .cq-ai-providers { width: min(100%, 13rem); margin-inline: auto; grid-template-columns: minmax(0,1fr); }
+  .cq-ai .cq-ai-pill { font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cq-ai :is(.cq-ai-pill, .cq-ai-open) { transition: none; }
+}
+@media (forced-colors: active) {
+  .cq-ai :is(.cq-ai-pill, .cq-ai-open, .cq-ai-dialog) { border: 1px solid currentColor; }
+}
+@media print { .cq-ai { display: none; } }
+
+.cq-ai .cq-ai-frames { display: none; }
+
+@media screen and (min-width: 56rem) and (forced-colors: none) {
+  /* Leave the 29rem central column and a 2rem margin on either side clear. */
+  .cq-ai .cq-ai-frames {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    width: min(50% - 16.5rem, 34rem);
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .cq-ai .cq-ai-left { right: calc(50% + 16.5rem); }
+  .cq-ai .cq-ai-right { left: calc(50% + 16.5rem); }
+  .cq-ai .cq-ai-frames img {
+    position: absolute;
+    height: auto;
+    object-fit: cover;
+    border-radius: .6rem;
+    box-shadow: 0 .75rem 1.6rem #020b232e;
+    transform: translateY(-50%) rotate(var(--tilt));
+  }
+  /* Isolate details below the marks on the original 2:3 posters. */
+  .cq-ai .cq-ai-aironex {
+    left: 10%;
+    top: 28%;
+    width: min(41%, 8rem);
+    aspect-ratio: 1;
+    object-position: 50% 85%;
+    --tilt: -5deg;
+  }
+  .cq-ai .cq-ai-ids {
+    right: 8%;
+    top: 73%;
+    width: min(49%, 10rem);
+    aspect-ratio: 7 / 5;
+    object-position: 50% 71%;
+    --tilt: 4deg;
+  }
+  .cq-ai .cq-ai-jak {
+    right: 9%;
+    top: 71%;
+    width: min(44%, 8.5rem);
+    aspect-ratio: 6 / 5;
+    object-position: 50% 79%;
+    --tilt: -4deg;
+  }
+  .cq-ai .cq-ai-exelon {
+    left: 8%;
+    top: 26%;
+    width: min(49%, 10.5rem);
+    aspect-ratio: 8 / 5;
+    object-position: 50% 60%;
+    --tilt: 5deg;
+  }
+}
+
+body:has(>:is(#menu,.enquiry,.detail):popover-open)>.cq-ai{interactivity:inert}
