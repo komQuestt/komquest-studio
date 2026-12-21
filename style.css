@@ -1179,9 +1179,14 @@ button.hamburger:hover i{height:13px}
  @media(prefers-reduced-motion:no-preference) and (min-height:582px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:12/5) and (min-width:761px), (prefers-reduced-motion:no-preference) and (min-height:620px) and (max-aspect-ratio:1/1){
  .home-story{
    height:261svh;position:relative;view-timeline:--k-take block;container-name:take;
-   animation:hold-projects steps(1,end) both;animation-timeline:view(block 0px);animation-range:contain 0% contain .5%
+   animation:hold-projects steps(1,end) both;animation-timeline:view(block 0px);animation-range:contain 0% contain 5%
  }
- @keyframes hold-projects{from{--reading:no}to{--reading:yes}}
+ @keyframes hold-projects{
+  0%{--reading:no;--deck-idle:yes;--covered:no}
+  5%{--reading:no;--deck-idle:no;--covered:no}
+  10%{--reading:yes;--deck-idle:no;--covered:no}
+  100%{--reading:yes;--deck-idle:no;--covered:yes}
+ }
  @container take style(--reading:yes){
   .hero{animation-play-state:paused}
   .gallery,.gallery .poster-shift .poster{pointer-events:none;interactivity:inert}
@@ -1191,13 +1196,13 @@ button.hamburger:hover i{height:13px}
  .hero .reel-control,.hero-foot>.explore,.hero-foot>p{animation:retire-reel linear both;animation-timeline:--k-take;animation-range:contain 0% contain 6%}
  @keyframes retire-reel{0%{opacity:1}100%{visibility:hidden;opacity:0;interactivity:inert}}
  .home-story>.hero{height:var(--height);position:sticky;top:0}
- .reform{pointer-events:none;display:block;position:absolute;inset:0;z-index:8;overflow:clip;background:var(--paper);animation:reform-wake linear both;animation-timeline:--k-take;animation-range:contain 0% contain 100%}
+ .reform{pointer-events:none;display:block;position:absolute;inset:0;z-index:8;overflow:clip;background:var(--paper);animation:reform-wake linear both,var(--edge-wrap,none) .6s cubic-bezier(.25,.75,.23,1);animation-timeline:--k-take,auto;animation-range:contain 0% contain 100%,normal}
  @keyframes reform-wake{0%,.3%{opacity:0;visibility:hidden;pointer-events:none}5%,100%{opacity:1;visibility:visible;pointer-events:auto}}
  .reform-frame{position:absolute;inset:0;animation:trim-wall linear both;animation-timeline:--k-take;animation-range:contain 0% contain 100%}
  @keyframes trim-wall{0%,48%{clip-path:inset(0)}69%,100%{clip-path:inset(0 49% 0 0)}}
  .reform-ring{position:absolute;inset:0;transform-style:preserve-3d;perspective:129vmin;animation:position-reel linear both;animation-timeline:--reel}
  .flier{
-    --nrel:calc(mod(var(--idx) - var(--pos) - var(--advance) + 5,10) - 5);
+    --nrel:calc(mod(var(--idx) - var(--pos) - var(--advance) - var(--wrap) + 5,10) - 5);
     --heading:calc(var(--nrel)*var(--arc));--ox:calc(var(--radius)*sin(var(--heading)));
     --oy:calc(var(--y) + .75*var(--card) - var(--height)*.5 + var(--radius)*(1 - cos(var(--heading))));
     --dial:calc(mod(var(--theta-n) + 180deg,360deg) - 180deg);
@@ -1326,14 +1331,14 @@ button.hamburger:hover i{height:13px}
 @property --trail{syntax:"<number>";inherits:true;initial-value:0}
 @property --picked{syntax:"<number>";inherits:true;initial-value:-1}
 @media(min-width:761px){
- .service-lock:has(.choose-0:is(:hover,:focus-visible)){--picked:0}
-.service-lock:has(.choose-1:is(:hover,:focus-visible)){--picked:1}
-.service-lock:has(.choose-2:is(:hover,:focus-visible)){--picked:2}
-.service-lock:has(.choose-3:is(:hover,:focus-visible)){--picked:3}
-.service-lock:has(.choose-4:is(:hover,:focus-visible)){--picked:4}
-.service-lock:has(.choose-5:is(:hover,:focus-visible)){--picked:5}
-.service-lock:has(.choose-6:is(:hover,:focus-visible)){--picked:6}
-.service-lock:has(.choose-7:is(:hover,:focus-visible)){--picked:7}
+ .service-lock:has(.choose-0:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-0:hover){--picked:0}
+.service-lock:has(.choose-1:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-1:hover){--picked:1}
+.service-lock:has(.choose-2:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-2:hover){--picked:2}
+.service-lock:has(.choose-3:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-3:hover){--picked:3}
+.service-lock:has(.choose-4:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-4:hover){--picked:4}
+.service-lock:has(.choose-5:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-5:hover){--picked:5}
+.service-lock:has(.choose-6:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-6:hover){--picked:6}
+.service-lock:has(.choose-7:focus-visible),.service-lock:not(:has(.home-index nav a:focus-visible)):has(.choose-7:hover){--picked:7}
  .service-lock{transition:none}
  .service-lock:has(.home-index nav a:is(:hover,:focus-visible)){transition:none}
  .home-services .sample,.home-services .home-index nav a{--dist:calc(var(--n) - max(0,var(--picked)));--show:clamp(0,1 - abs(var(--dist)),1)}
@@ -2609,7 +2614,7 @@ html{scrollbar-gutter:stable}
   .at-chapter{scroll-margin-top:0}
  }
  @media(prefers-reduced-motion:no-preference){
-  .at-preview .at-item,.at-static .at-item{animation:at-arrive linear both;animation-timeline:view(block);animation-range:entry 0% entry 62%}
+  .at-preview .at-item,.at-static .at-item{animation:at-arrive linear backwards;animation-timeline:view(block);animation-range:entry 0% entry 62%}
   .at-prop:nth-child(even) .at-item{--at-twist:-10deg;--at-rise:10%}
   @keyframes at-arrive{from{transform:translateY(var(--at-rise,24%)) rotate(var(--at-twist,11deg)) scale(.89)}to{transform:none}}
  }
@@ -3036,7 +3041,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 :is(.q-hero,.q-guide,.q-drawing,.q-home-icon,.q-building,.q-bio) img{width:100%;height:auto;object-fit:contain}
 .q-arrow{display:block;width:1.05em;height:1.05em;flex:none;transition:transform .36s var(--ease),color .22s}
 @media(max-width:625px){:root{--q-gap:clamp(10px,3.15vw,17px)}}
-.q-package-name{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--q-navy);font-size:clamp(19px,1.67vw,30px);font-weight:780;font-style:italic;letter-spacing:-.036em;line-height:1.04;text-wrap:balance}
+.q-package-name{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--q-navy);font-size:clamp(19px,1.67vw,30px);font-weight:560;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
 .q-packages{background:var(--q-navy);color:white;padding-block:clamp(40px,5vw,85px) clamp(48px,5.75vw,100px)}
 .q-packages header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,2.6vw,48px);flex-wrap:wrap}
 .q-packages .title{font-size:clamp(35px,4.5vw,82px);letter-spacing:-.058em}
@@ -3067,7 +3072,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 .flier:nth-child(even) .print.q-flying{background:#dfeeff}
 .flier:nth-child(3n) .print.q-flying{background:#ffedc9}
 .flier .print.q-flying>img{width:91%;height:71%;position:absolute;top:23%;left:4.5%;object-fit:contain}
-.flier .print.q-flying>b{inset:7% auto auto 0;width:100%;font:italic 800 20cqw/1 "Inter Tight",Arial,sans-serif;letter-spacing:-.054em;text-align:center}
+.flier .print.q-flying>b{inset:7% auto auto 0;width:100%;font:560 20cqw/1 "Inter Tight",Arial,sans-serif;letter-spacing:-.04em;text-align:center}
 .flier .print.q-flying:is(.print-software,.print-search,.print-social)>b{font-size:18cqw}
 .q-bio,.q-building{position:relative;isolation:isolate;width:min(87%,500px);justify-self:center;margin-block:3%;padding:5%}
 @media(min-width:761px){
@@ -3082,7 +3087,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 .prod-link.q-product:is(:hover,:focus-visible) .q-ink{transform:scale(1.04)}
 @media(max-width:760px){
  .home-index nav{gap:var(--q-gap);grid-template-columns:repeat(2,minmax(0,1fr))}
- .home-index nav a{display:flex;flex-flow:column nowrap;justify-content:center;align-items:center;padding:clamp(16px,5vw,28px) 3%;border-radius:var(--q-round);border:1px solid var(--q-edge);background:white;color:var(--q-navy);font-size:clamp(15px,4.55vw,28px);font-style:italic;font-weight:760;letter-spacing:-.04em}
+ .home-index nav a{display:flex;flex-flow:column nowrap;justify-content:center;align-items:center;padding:clamp(16px,5vw,28px) 3%;border-radius:var(--q-round);border:1px solid var(--q-edge);background:white;color:var(--q-navy);font-size:clamp(15px,4.55vw,28px);font-weight:560;letter-spacing:-.04em}
  .home-index nav a .only-small.q-home-icon{position:static;width:62%;max-width:165px;box-shadow:none;opacity:1;translate:none;transform:none;margin:0 0 clamp(8px,2.25vw,15px)}
  .home-index nav a .svc-lead{display:none}
  .home-index nav a .roll{padding-inline:.08em}
@@ -3107,7 +3112,26 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
    transform:translateY(calc(clamp(-1,var(--dist),1)*10%)) rotate(calc(clamp(-1,var(--dist),1)*10deg)) scale(calc(.9 + .1*var(--show)));
    transition:opacity .17s ease-out calc(var(--show)*.09s),transform .52s var(--ease)
   }
-  .home-services .service-lock:not(:has(.home-index nav a:focus-visible)) .home-index nav a .svc-lead{transition:width .37s var(--ease),opacity .2s}
+  /* Reserve the arrow lane once. The title and its small count share the
+     same physical offset even though the two use different font sizes. */
+  .home-services .service-lock .home-index nav a{
+   --service-size:clamp(30px,min(5.4vw,7.4svh),97px);
+   --indent:calc(.98 * var(--service-size) * var(--show));
+   font-size:var(--service-size);padding-inline-end:.98em
+  }
+  .home-services .service-lock .home-index nav a :is(.svc-name,.svc-no){
+   translate:var(--indent) 0;transition:translate .37s var(--ease)
+  }
+  .home-services .service-lock .home-index nav a .only-small{
+   translate:calc(var(--indent) - .98em) -45%;
+   transition:translate .37s var(--ease),opacity .26s,transform .47s var(--ease)
+  }
+  .home-services .service-lock .home-index nav a .svc-lead,
+  .home-services .service-lock:not(:has(.home-index nav a:focus-visible)) .home-index nav a .svc-lead{
+   position:absolute;inset-inline-start:0;width:.98em;opacity:var(--show);
+   clip-path:inset(0 calc(100% * (1 - var(--show))) 0 0);
+   transition:clip-path .37s var(--ease),opacity .2s
+  }
   .home-services .service-lock:not(:has(.home-index nav a:focus-visible)) .home-index nav a{transition:color .22s ease}
  }
 }
@@ -3192,7 +3216,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 .gr-stamp .q-combo{aspect-ratio:1.08;padding:1.15cqw}
 .gr-stamp .q-combo .q-ink{width:88%}
 .gr-combo figure.q-motion{color:var(--q-navy);border:1px solid var(--q-edge)}
-.gr-combo figure.q-motion figcaption{font-weight:760;font-style:italic;letter-spacing:-.03em;text-align:center;padding:.17em 0 .5em}
+.gr-combo figure.q-motion figcaption{font-weight:560;letter-spacing:-.03em;text-align:center;padding:.17em 0 .5em}
 .gr-print figure.q-motion figcaption{padding-right:10%;font-size:clamp(16px,4.2cqw,33px)}
 .gr-stamp figure.q-motion{background:#eaf3ff}
 @media(max-width:520px){
@@ -3235,7 +3259,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
   @supports (animation-timeline:view()){
    :is(.q-card,.q-box,.go-row,.q-home-icon,.q-product,.q-package-name,.q-role) .q-ink{view-timeline:--little-art block}
    :is(.q-card,.q-box,.go-row,.q-home-icon,.q-product,.q-package-name,.q-role) .q-ink [class^=qm-]{
-    animation:var(--gesture) linear both;animation-timeline:--little-art;animation-range:entry 8% cover 39%
+    animation:var(--gesture) linear;animation-timeline:--little-art;animation-range:entry 8% cover 39%
    }
   }
  }
@@ -3548,9 +3572,6 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  --around:var(--nrel);--ox:var(--fan-x);--oy:calc(var(--deck-y) + var(--fan-y) - var(--height)*.5);
  --heading:var(--fan-angle);--seed-scale:calc(var(--scale-match)*var(--fan-size));--start:var(--seen)
 }
-@supports(transform:scale(calc(2px / 1px))){
- .home-story .hero.k-front{--scale-match:calc(var(--deck-width) / var(--card))}
-}
 .k-front .kf-flair{position:absolute;z-index:2;pointer-events:none;width:var(--deck-width);height:calc(var(--deck-width)*1.5);top:var(--deck-top);left:calc(50% + var(--deck-x));translate:-50% 0}
 .kf-flair>svg,.kf-mascot{position:absolute;height:auto;overflow:visible}
 .kf-rays{width:25%;left:-75%;top:3%;transform:rotate(3deg)}
@@ -3587,7 +3608,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
   .home .hero.k-front{animation-delay:2.28s}
   .k-front .opening{animation-duration:2.36s}
   .k-front .skip-intro{animation-duration:1.99s}
-  .k-front .spool i{animation-duration:1.53s;animation-delay:calc(var(--delay)*.67)}
+  .k-front .spool i{opacity:0;animation-fill-mode:backwards;animation-duration:1.53s;animation-delay:calc(var(--delay)*.67)}
   .k-front .gallery .poster-shift{animation:kf-dock 1.83s linear calc(.26s + var(--delay)*.68) backwards}
   @keyframes kf-dock{
    0%{opacity:0;transform:translate3d(var(--center-x),var(--center-y),0) rotate(calc(var(--bearing) + 140deg)) translateY(-3vmin) perspective(900px) rotateX(72deg) scale(.07)}
@@ -3704,48 +3725,50 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  .kf-actions .pill{gap:1em}
  .kf-actions{gap:19px}
 }
+/* Match the first scroll frame to the real poster at every breakpoint.
+   Older engines support atan2() before they support length division. */
+@supports(transform:scale(tan(atan2(2px,1px)))){
+ .home-story .hero.k-front{--scale-match:tan(atan2(var(--deck-width),var(--card)))}
+}
+@supports(transform:scale(calc(2px / 1px))){
+ .home-story .hero.k-front{--scale-match:calc(var(--deck-width) / var(--card))}
+}
 /* Studio opening */
 
 /* The home page presents the four packages. The detailed comparison stays on solutions.html. */
 .kp-paths{
- --kp-night:#0b1836;
  --kp-step:clamp(18px,1.64vw,30px);
  --kp-wide:clamp(128px,11.4vw,202px);
  --kp-space:clamp(30px,2.8vw,54px);
  --kp-deck:clamp(44px,4.4vw,84px);
- background:var(--kp-night);color:#fff;text-align:center;
+ background:var(--q-navy);color:#fff;text-align:center;
  padding-block:clamp(50px,5vw,96px) clamp(52px,5.2vw,110px)
 }
 .kp-paths>.wrap{width:min(84%,1480px)}
-.kp-head{position:relative;margin:0 auto var(--kp-deck);max-width:78%}
-.kp-head h2,.kp-option h3{font-style:italic;font-weight:865;letter-spacing:-.025em}
-.kp-head h2{font-size:clamp(46px,4vw,74px);line-height:1.055}
+.kp-head{margin-bottom:var(--kp-deck)}
+.kp-head .title{font-size:clamp(46px,5.45vw,101px);letter-spacing:-.053em;line-height:1.01}
+.kp-head p,.kp-option p{font-weight:450;letter-spacing:-.016em;line-height:1.43;text-wrap:balance}
 .kp-head p{
- max-width:39em;margin:1.48em auto 0;color:#f6f8ff;font-size:clamp(17px,1.25vw,22px);
- line-height:1.46;letter-spacing:-.005em;font-weight:490;text-wrap:balance
+ max-width:39em;margin:1.18em auto 0;color:var(--paper);font-size:clamp(17px,1.3vw,23px)
 }
-.kp-rays{position:absolute;top:50%;width:5.2%;height:auto;translate:0 -50%;color:#8ebcff;pointer-events:none}
-.kp-rays-left{left:0}
-.kp-rays-right{right:0;width:4.6%}
 .kp-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.26vw,24px)}
 .kp-option{
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
- color:var(--kp-night);background:#fff;border-radius:clamp(10px,.68vw,14px);
+ color:var(--ink);background:#fff;border-radius:var(--q-round);
  padding:var(--kp-space) 9.3% calc(var(--kp-space) * .94);scroll-margin-block:18px
 }
 .kp-art{display:block;width:var(--kp-wide);max-width:100%;margin-bottom:calc(var(--kp-space) * 1.22)}
-.kp-option h3{font-size:clamp(25px,1.86vw,34px);line-height:1.1;letter-spacing:-.018em}
+.kp-option h3{font-size:clamp(25px,1.94vw,36px);font-weight:560;line-height:1.14;letter-spacing:-.04em}
 .kp-option p{
- font-size:clamp(16px,1.2vw,21px);font-weight:445;line-height:1.48;letter-spacing:.002em;
- text-wrap:balance;max-width:25ch;margin:.78em auto 1.95em
+ font-size:clamp(16px,1.16vw,21px);color:#435164;max-width:25ch;margin:.78em auto 1.95em
 }
-.kp-option strong{font-weight:715}
-.kp-go,.kp-compare a{position:relative;display:inline-flex;justify-content:center;align-items:center;font-weight:680;letter-spacing:0;line-height:1.15;min-height:44px}
-.kp-go{margin-top:auto;color:var(--blue);font-size:clamp(15px,1.03vw,19px)}
-.kp-stroke{position:absolute;left:0;width:100%;bottom:.06em;height:.24em;pointer-events:none;overflow:visible}
-.kp-compare{display:flex;align-items:center;justify-content:center;gap:.95em;flex-wrap:wrap;margin-top:clamp(36px,3.45vw,68px);font-size:clamp(16px,1.08vw,20px);font-weight:490;letter-spacing:-.005em}
-.kp-compare a{color:#ffbb47}
-.kp-paths a:focus-visible{outline:3px solid #ffb335;outline-offset:5px}
+.kp-option strong{font-weight:640;color:var(--ink)}
+.kp-paths .link{align-self:center;font-weight:570;letter-spacing:-.02em}
+.kp-go{margin-top:auto;color:var(--blue);font-size:clamp(15px,1.05vw,19px)}
+.kp-compare{display:flex;align-items:center;justify-content:center;gap:.95em;flex-wrap:wrap;margin-top:clamp(36px,3.45vw,68px);font-size:clamp(16px,1.08vw,20px);letter-spacing:-.016em}
+.kp-compare a{display:flex;min-height:44px}
+.kp-compare .link{color:var(--gold)}
+.kp-paths a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
 @media(min-width:1041px){
  /* Inset the outer pair along both edges, keeping the four illustration centres level. */
  .kp-option:is(:first-child,:last-child){margin-block:var(--kp-step)}
@@ -3753,22 +3776,18 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 }
 @media(min-width:1041px) and (max-width:1300px){
  .kp-paths>.wrap{width:91%}
- .kp-head{max-width:83%}
- .kp-head p{max-width:min(39em,82%)}
 }
 @media(min-width:1041px) and (max-height:835px){
  .kp-paths{--kp-deck:clamp(36px,6.8svh,60px);--kp-space:clamp(26px,4.25svh,36px);padding-top:clamp(38px,5.3svh,46px)}
- .kp-head p{margin-top:1.2em}
+ .kp-head .title{font-size:clamp(46px,min(5.45vw,8svh),67px)}
  .kp-art{margin-bottom:var(--kp-space)}
  .kp-option p{margin-bottom:1.33em}
 }
 @media(max-width:1040px){
  .kp-paths{--kp-wide:clamp(117px,16vw,148px);--kp-space:clamp(26px,3.7vw,36px)}
  .kp-paths>.wrap{width:min(89%,840px)}
- .kp-head{max-width:100%}
- .kp-head h2{font-size:clamp(38px,5.6vw,54px)}
- .kp-head p{max-width:min(36em,85%);margin-top:1.24em}
- .kp-rays{top:29%}
+ .kp-head .title{font-size:clamp(32px,10.68vw,57px)}
+ .kp-head p{max-width:36em}
  .kp-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.2vw,22px)}
  .kp-art{margin-bottom:clamp(17px,2.3vw,24px)}
  .kp-option p{margin-bottom:1em}
@@ -3776,30 +3795,26 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
 @media(max-width:600px){
  .kp-paths{--kp-deck:32px;--kp-space:29px;--kp-wide:clamp(106px,29vw,129px);padding-block:48px 52px}
  .kp-paths>.wrap{width:min(84%,398px)}
- .kp-head{margin-inline:-3%}
- .kp-head h2{font-size:clamp(29px,8.68vw,42px)}
- .kp-head p{max-width:34ch;font-size:clamp(15.5px,4vw,17px);line-height:1.45;text-wrap:pretty}
- .kp-rays{display:none}
+ .kp-head .title{font-size:clamp(32px,10.68vw,52px)}
+ .kp-head p{max-width:34ch;font-size:16px;text-wrap:pretty}
  .kp-options{grid-template-columns:minmax(0,1fr);gap:20px}
  .kp-option{padding-inline:10%}
  .kp-option h3{font-size:clamp(23px,6vw,28px)}
- .kp-option p{margin:.6em auto 1em;font-size:clamp(15.5px,4vw,17px);line-height:1.43}
+ .kp-option p{margin-top:.6em}
  .kp-compare{flex-direction:column;gap:0;margin-top:30px}
 }
 @media(prefers-reduced-motion:no-preference){
  .kp-option{transition:transform .42s var(--ease)}
- .kp-stroke{transition:transform .41s var(--ease)}
- .kp-option:focus-visible .kp-stroke,.kp-compare a:focus-visible .kp-stroke{transform:scaleX(1.1) rotate(-1.4deg)}
+ .kp-paths a:focus-visible .link::after{animation:send-arrow .56s var(--ease)}
  @media(hover:hover) and (pointer:fine){
   .kp-option:hover{transform:translateY(-6px)}
   .kp-option:hover .q-ink{transform:scale(1.04) rotate(-1.7deg)}
-  .kp-option:hover .kp-stroke,.kp-compare a:hover .kp-stroke{transform:scaleX(1.12) rotate(-1.4deg)}
+  .kp-option:hover .kp-go::after{transform:translate(2px,-2px)}
  }
  @supports (animation-timeline:view()) and (animation-range:entry 1% entry 30%){
-  @keyframes kp-rise{from{opacity:.36;translate:0 20px}to{opacity:1;translate:0 0}}
-  @keyframes kp-rays-in{from{opacity:.1;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-  .kp-rays{animation:kp-rays-in linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
-  .kp-head h2,.kp-head p,.kp-option{animation:kp-rise linear both;animation-timeline:view();animation-range:entry 0% entry 34%}
+  /* Release each transform after entry so hover and focus can take over. */
+  @keyframes kp-rise{from{opacity:.36;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .kp-head,.kp-option{animation:kp-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 34%}
   .kp-option:focus-visible{animation:none}
   @media(min-width:1041px){
    .kp-options{view-timeline:--kp-row block}
@@ -3807,7 +3822,7 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
   }
   @media(hover:none),(max-width:760px){
    .kp-art{view-timeline:--kp-symbol block}
-   .kp-art .q-ink [class^=qm-]{animation:var(--gesture) linear both;animation-timeline:--kp-symbol;animation-range:entry 12% cover 44%}
+   .kp-art .q-ink [class^=qm-]{animation:var(--gesture) linear;animation-timeline:--kp-symbol;animation-range:entry 12% cover 44%}
   }
  }
 }
@@ -4061,4 +4076,84 @@ body:has(>#menu:popover-open)>:is(.skip,.site-head,main,footer){interactivity:in
  .kd-actions{gap:14px}
  .kd-actions .pill,.kd-actions .link{font-size:14px}
  .kd-bar i{width:6px;box-shadow:10px 0 #b5c3d4,20px 0 #cbd5e1}
+}
+
+/* Keep the moving deck's clock away from independent artwork and copy.
+   The gallery, number readout and visible transfer keep sharing one position. */
+.k-front>:is(.opening,.kf-lead,.kf-flair),
+.k-front .reform-copy,.k-front .new-fly,.k-front .explore{--advance:0}
+.k-front .poster,.k-front .flier .print,.k-front .kf-credit>*{--advance:0;--pos:0}
+.k-front .steps{contain:style}
+.k-front .step a,.k-front .reel-toggle{--advance:0}
+@media(max-width:940px){
+ /* The count is the only footer element that reads the clock. */
+ .k-front>.hero-foot{--advance:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .k-front>.gallery:has(#loop-forward:target)~.reform{--edge-wrap:loop-forward}
+ .k-front>.gallery:has(#loop-back:target)~.reform{--edge-wrap:loop-back}
+ /* The spiral is hidden at the top. Reconnect its native scroll position
+    before the first visible frame, including on reverse scroll. */
+ @container take style(--deck-idle:yes){
+  .home-story .k-front .reform{--advance:0}
+  .home-story .k-front .reform-ring{animation:none}
+ }
+ @container take style(--reading:yes){
+  .k-front .explore svg{animation-play-state:paused}
+  .k-front>.kf-lead{interactivity:inert}
+ }
+ /* Keep the original gallery laid out and scroll-linked for the incoming
+    spiral, but stop painting it once the paper completely covers it. */
+ @container take style(--covered:yes){
+  .k-front>:is(.kf-lead,.kf-flair,.gallery,.opening){visibility:hidden}
+ }
+ /* Short and landscape screens have no sticky scroll handoff. Give them
+    a fallback pause only while the entire hero is above the viewport.
+    :where() deliberately yields to the existing .home-story animation. */
+ @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+  :where(.home-story){
+   container-name:take;
+   animation:deck-away step-end both;animation-timeline:view(block -64px);
+   animation-range:exit 0% exit 100%
+  }
+  @keyframes deck-away{from{--deck-away:no}to{--deck-away:yes}}
+  @container take style(--deck-away:yes){
+   .hero.k-front,.k-front .explore svg{animation-play-state:paused}
+  }
+ }
+}
+/* Decorations sit inside the actual controls. Keep hit testing on the controls
+   and paint inside the existing clipped boundaries of the moving scenes. */
+svg.q-ink[aria-hidden="true"],.at-art[aria-hidden="true"],.work-sweep[aria-hidden="true"]{pointer-events:none}
+/* Keep the camera's 3D space intact. Only the flat, clipped surfaces and
+   the outer viewport isolate paint, never the ring or its flipping cards. */
+.k-front .reform,.k-front .flier .print,.at-art,.work-sweep>div,.kd-preview{contain:layout paint}
+.gr-studio{contain:layout}
+/* These media boxes always have an exact size, including before a decode.
+   The browser can skip distant subtrees without estimating section heights. */
+@supports(content-visibility:auto){
+ .at-art,.gr-frame,.tile-img,.q-combo{content-visibility:auto}
+}
+
+/* Pause each loop beyond a 96px margin. Only the wrapper follows the scroll
+   position, so the moving artwork keeps its own clock and pause controls. */
+@supports (animation-timeline:view(block -96px)) and (container-name:end-loop){
+ @media (prefers-reduced-motion:no-preference){
+  .end-scroll,.end-contact{
+   container-name:end-loop;
+   animation:end-loop-zone step-end both;
+   animation-timeline:view(block -96px)
+  }
+  @keyframes end-loop-zone{
+   0%,100%{--end-loop-zone:away}
+   .01%{--end-loop-zone:near}
+  }
+  @container end-loop style(--end-loop-zone:away){
+   .end-track,.end-fan img:last-child{animation-play-state:paused}
+  }
+  /* The compact layout already disables the floating covers. */
+  @media (max-width:760px),(hover:none) and (max-width:1024px){
+   .end-contact{animation-name:none}
+  }
+ }
 }
