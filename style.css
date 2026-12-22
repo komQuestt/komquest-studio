@@ -28,7 +28,13 @@ label,summary{cursor:pointer}
 .pill,.link,.circle{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;line-height:1.1;transition:background .35s var(--ease),color .35s var(--ease),transform .4s var(--ease),border-color .35s}
 .pill{min-height:var(--btn);background:var(--blue);color:white;padding:.3em 1.45em;gap:1.3em;border-radius:50px;font-size:clamp(14px,1.08vw,19px)}
 .link{gap:.55em;padding-bottom:.22em;border-bottom:1px solid currentColor;align-self:flex-start}
-.link::after,.pill::after{content:'';display:block;width:.79em;aspect-ratio:1;background:linear-gradient(currentColor,currentColor) top/100% 1.45px no-repeat,linear-gradient(currentColor,currentColor) right/1.45px 100% no-repeat,linear-gradient(135deg,transparent calc(50% - .75px),currentColor calc(50% - .7px) calc(50% + .7px),transparent calc(50% + .75px));transition:transform .4s var(--ease)}
+.link::after,.pill::after{
+ content:"";display:block;flex:none;width:.79em;aspect-ratio:1;
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.25 14.75 14.75 1.25M1.25 1.25H14.75V14.75' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-color:currentColor;
+ -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
+ forced-color-adjust:preserve-parent-color;transition:transform .4s var(--ease)
+}
 .link::after{width:.65em}
 .circle{width:var(--btn);height:var(--btn);border:1px solid #0a142633;border-radius:50%}
 .circle svg{width:53%;height:53%}
@@ -4350,33 +4356,60 @@ body:has(>:is(#menu,.enquiry,.detail):popover-open)>.cq-ai{interactivity:inert}
  .mail-solutions :is(.mail-service,.mail-arrow,.q-ink,h3){transition:none}
 }
 
-/* White masthead. Keep the ink stroke off the rolling letters. */
+/* The gold arc under the Q marks the current page. The pointer settles into
+   the curve when exploring a section. Neither mark changes the hit area. */
 .site-head,#menu .menu-head{
  background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;
  border-bottom:1px solid #0b1b400e
 }
 .site-head .primary{
  --nav-space:clamp(10px,1.05vw,21px);
+ --nav-rest:1;--nav-open:1;--nav-hover:1;
+ --nav-drop:3px;
  width:max-content;color:var(--q-navy);
  font-weight:590;letter-spacing:-.023em;font-size:clamp(15px,1.16vw,20px)
 }
 .site-head .primary>a,.site-head .service-launch>a{
  position:relative;display:flex;align-items:center;justify-content:center;
- min-height:44px;height:100%;padding-inline:var(--nav-space);border-radius:4px;
- transition:color .28s var(--ease)
+ min-height:44px;height:100%;padding-inline:var(--nav-space);border-radius:4px
 }
+.site-head .primary>:is(a,.service-launch){position:relative;transition:color .22s var(--ease)}
+.site-head .primary .roll>span{transition:none;transform:none}
+.site-head .primary .roll>span::after{content:none}
 .site-head .service-launch>a{padding-right:.15em}
-.site-head .primary>a::after,.site-head .service-launch>a::after,.phone-home::after{
+.site-head .primary>:is(a,.service-launch)::after,.site-head .phone-home::after{
  content:"";position:absolute;pointer-events:none;
- left:var(--nav-space);right:var(--nav-space);height:6px;
- top:calc(50% + .74em);
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 7' preserveAspectRatio='none'%3E%3Cpath fill='%23ffa823' d='M1 4C4 1 15 1 30 2C54 3 80 3 107 1C110 1 111 4 107 5C73 7 48 6 27 6C15 5 9 5 3 6C1 6 0 5 1 4Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
- transform-origin:left center;transform:scaleX(0);opacity:0
+ left:50%;top:calc(50% + .74em);width:1.05em;aspect-ratio:298/99;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1113 338 298 99'%3E%3Cpath fill='%23ffa823' d='M1159.4 344.76c-2.53,-1.81 -4.99,-3.7 -7.41,-5.65 -1.28,-1.02 -3.17,-0.82 -4.19,0.45l-33.15 41.17c-1.02,1.28 -0.82,3.17 0.45,4.19 34.01,27.4 74.8,44.65 118.15,50 9.61,1.19 19.3,1.79 28.98,1.79 9.68,0 19.36,-0.6 28.97,-1.79 43.35,-5.35 84.14,-22.6 118.15,-50 1.27,-1.02 1.48,-2.92 0.44,-4.19l-33.14 -41.17c-1.03,-1.27 -2.93,-1.48 -4.19,-0.45 -2.42,1.95 -4.89,3.84 -7.41,5.65 -23.95,17.28 -51.76,28.17 -81.07,31.79 -7.22,0.89 -14.49,1.34 -21.76,1.34 -7.27,0 -14.54,-0.45 -21.76,-1.34 -29.3,-3.62 -57.11,-14.51 -81.06,-31.79z'/%3E%3C/svg%3E") center/contain no-repeat;
+ opacity:var(--nav-arc,0);transform-origin:50% -147%;
+ transform:translate(-50%,calc(var(--nav-drop,0px) * var(--nav-tip,0))) rotate(calc(24deg - 24deg * var(--nav-arc,0)))
 }
-.site-head .service-launch>a::after{right:-1.06em}
-.site-head .primary:not(:has(#service-picker:popover-open))>a[aria-current]::after,
-.site-head .service-launch:has(>a[aria-current],#service-picker:popover-open)>a::after,
-.phone-home[aria-current]::after{opacity:1;transform:none}
+.site-head .primary>:is(a,.service-launch)::before{
+ content:"";position:absolute;pointer-events:none;
+ left:calc(50% + .14em);top:calc(50% + .31em + var(--nav-drop));
+ width:.4em;aspect-ratio:113/122;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1301 216 113 122'%3E%3Cpath fill='%23ffa823' d='M1413.39 271.85c-7.72,-4.92 -19.63,-10.24 -28.09,-14.31 -6.2,-2.98 -79.89,-40.85 -83.53,-41.31l30.5 120.9c4.04,-6.25 8.68,-18.67 12.2,-26.49 1.94,-4.31 11.08,-25.09 12.27,-26.09 2.46,-2.07 46.89,-9.24 56.65,-12.7z'/%3E%3C/svg%3E") center/contain no-repeat;
+ opacity:var(--nav-tip,0);transform-origin:0 0;
+ transform:translate(calc(8px - 8px * var(--nav-tip,0)),calc(5px - 5px * var(--nav-tip,0))) rotate(calc(14deg - 14deg * var(--nav-tip,0)))
+}
+.site-head .primary>:where(a[aria-current],.service-launch:has(>a[aria-current])){
+ color:var(--blue);--nav-arc:var(--nav-rest)
+}
+/* A focused item wins over a parked mouse. Pointer movement to a sibling
+   wins over the brief close delay on the native Services popover. */
+.site-head .primary:has(:popover-open){--nav-rest:0}
+.site-head .primary>:where(.service-launch:has(:popover-open)){
+ --nav-arc:var(--nav-open);--nav-tip:var(--nav-open);color:var(--blue)
+}
+@media(hover:hover) and (pointer:fine){
+ .site-head .primary:has(>:is(a,.service-launch):hover){--nav-rest:0;--nav-open:0}
+ .site-head .primary>:where(a:hover,.service-launch:hover){
+  --nav-arc:var(--nav-hover);--nav-tip:var(--nav-hover);color:var(--blue)
+ }
+}
+.site-head .primary:has(:focus-visible){--nav-rest:0;--nav-hover:0;--nav-open:0}
+.site-head .primary>:where(a:focus-visible,.service-launch:has(:focus-visible)){
+ --nav-arc:1;--nav-tip:1;color:var(--blue)
+}
 .site-head .service-launch>:is(a,button):focus-visible,
 .site-head .primary>a:focus-visible{outline-offset:-1px}
 .site-head .pick-toggle{
@@ -4385,11 +4418,6 @@ body:has(>:is(#menu,.enquiry,.detail):popover-open)>.cq-ai{interactivity:inert}
 }
 .site-head .pick-toggle svg{width:1.01em;height:1.01em;stroke-width:1.8}
 .site-head .primary>a[aria-current],.site-head .service-launch>a[aria-current]{font-weight:635}
-.site-head .primary:not(:has(#service-picker:popover-open))>a[aria-current],
-.site-head .service-launch:has(>a[aria-current],#service-picker:popover-open)>a{color:var(--blue)}
-@media(hover:hover) and (pointer:fine){
- .site-head .primary>a:hover,.site-head .service-launch:has(>a:hover,>.pick-toggle:hover)>a{color:var(--blue)}
-}
 @media(min-width:1001px) and (max-width:1140px){
  .site-head .primary{--nav-space:10px}
 }
@@ -4400,12 +4428,19 @@ body:has(>:is(#menu,.enquiry,.detail):popover-open)>.cq-ai{interactivity:inert}
 @media(max-width:600px){
  .site-head .nav-pair{border:0;background:none}
  .site-head .phone-home{position:relative;border-radius:6px}
- .phone-home::after{left:11px;right:11px;top:auto;bottom:4px;height:4px}
+ .site-head .phone-home::after{width:12px;top:auto;bottom:5px}
+ .site-head .phone-home:is([aria-current],:active,:focus-visible){--nav-arc:1}
 }
 @media(prefers-reduced-motion:no-preference){
- .site-head .primary>a::after,.site-head .service-launch>a::after{
-  transition:transform .38s var(--ease),opacity .16s
+ .site-head .primary>:is(a,.service-launch)::after{
+  transition:transform .29s cubic-bezier(.18,.83,.22,1),opacity .12s ease-out
  }
+ .site-head .primary>:is(a,.service-launch)::before{
+  transition:transform .33s cubic-bezier(.2,.85,.31,1.16),opacity .14s ease-out
+ }
+}
+@media(forced-colors:active){
+ .site-head :is(.primary a,.phone-home)[aria-current]{border-bottom:2px solid LinkText}
 }
 
 /* Every row has just one full-size link and drives the illustration beside it. */
