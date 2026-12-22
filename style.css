@@ -1880,7 +1880,20 @@ details p{color:var(--muted);font-size:var(--small);margin-bottom:1em;max-width:
   @keyframes run-line{0%{transform:scaleX(0);opacity:.2}44%{transform:scaleX(1);opacity:.75}90%,100%{transform:scaleX(1);opacity:0}}
   .point .mono,.point .year{animation:track-point both linear;animation-timeline:--entry;animation-range:cover 20% cover 87%}
   .point .year{animation-name:track-year}
-  @keyframes track-point{0%,100%{border-color:#bbc4d3;background:transparent;color:var(--blue)}40%,54%{border-color:var(--blue);background:var(--blue);color:white}}
+  @supports (background-clip:text,text,padding-box){
+   @media screen and (forced-colors:none){
+    .point .mono{
+     background-image:linear-gradient(white,white),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue));
+     background-position:center bottom;background-repeat:no-repeat;
+     background-size:100% 0%,100% 100%,100% 0%;
+     background-clip:text,text,padding-box;color:transparent
+    }
+   }
+  }
+  @keyframes track-point{
+   0%,100%{border-color:#bbc4d3;background-size:100% 0%,100% 100%,100% 0%}
+   40%,54%{border-color:var(--blue);background-size:100% 100%,100% 100%,100% 100%}
+  }
   @keyframes track-year{0%,100%{color:var(--muted);translate:0}40%,54%{color:var(--blue);translate:5% 0}}
   .go-row>.print{animation:visit-photo linear both;animation-timeline:--entry;animation-range:entry 10% cover 90%}
   @keyframes visit-photo{0%{rotate:9deg;scale:.83}32%,69%{rotate:0deg;scale:1}100%{rotate:-8deg;scale:.92}}
