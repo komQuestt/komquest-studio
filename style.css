@@ -427,8 +427,8 @@ html:has(#menu:target),html:has(:popover-open){overflow:hidden}
 .end-stats > div {display:flex; flex-direction:column-reverse; gap:1em}
 .end-stats dd {font-size:clamp(44px,6.9vw,136px); line-height:.93; letter-spacing:-.069em; margin:0; font-variant-numeric:lining-nums; white-space:nowrap}
 .end-stats .plus {color:var(--gold)}
-/* The real value remains in the layout and accessibility tree. Each row
-   starts its own timed count when it enters the viewport. */
+/* Keep the final values in the layout and accessibility tree. Each
+   counter owns a single animation for the lifetime of this page. */
 .tally{display:inline-block;position:relative}
 .tally-run{display:none}
 @property --amount{syntax:"<integer>";inherits:true;initial-value:0}
@@ -436,11 +436,18 @@ html:has(#menu:target),html:has(:popover-open){overflow:hidden}
 @counter-style three-places{system:extends decimal;pad:3 "0"}
 @supports (animation-timeline:view()) and (width:mod(5px,2px)){
  @media(prefers-reduced-motion:no-preference){
-  .end-stats>div{container-name:figures;animation:figures-in-view step-end both;animation-timeline:view(block 72px 0px);animation-range:entry 50% exit 100%}
-  @keyframes figures-in-view{0%{--figures:ready}.01%{--figures:on}100%{--figures:off}}
-  @container figures style(--figures:ready){.tally{--amount:var(--start,0);color:transparent;--digits:visible}}
-  @container figures style(--figures:on){
-   .tally{animation:count-to 1.65s cubic-bezier(.22,.6,.32,1) var(--beat) backwards}
+  .tally{animation:count-to 1.65s cubic-bezier(.22,.6,.32,1) var(--beat) backwards}
+  @supports (animation-trigger:--count play-once) and (trigger-scope:--count) and (timeline-trigger:--count view(block 72px 0px) entry 50% exit 100%){
+   .end-stats{timeline-trigger:--intro view();animation:section-in .42s var(--ease) backwards;animation-trigger:--intro play-once}
+   .end-stats>div{trigger-scope:--count;timeline-trigger:--count view(block 72px 0px) entry 50% exit 100%}
+   .tally{animation-trigger:--count play-once}
+  }
+  @supports not ((animation-trigger:--count play-once) and (trigger-scope:--count) and (timeline-trigger:--count view(block 72px 0px) entry 50% exit 100%)){
+   /* With view timelines only, pause the existing animation outside
+      the viewport instead of removing it and losing its progress. */
+   .end-stats>div{container-name:figures;--figures:waiting;animation:figures-in-view step-end both;animation-timeline:view(block 72px 0px);animation-range:entry 50% exit 100%}
+   @keyframes figures-in-view{0%,100%{--figures:waiting}.01%{--figures:on}}
+   @container figures style(--figures:waiting){.tally{animation-play-state:paused}}
   }
   @keyframes count-to{
    from{--amount:var(--start,0);color:transparent;--digits:visible}
@@ -756,7 +763,7 @@ html{scrollbar-width:thin;scrollbar-color:#98adc5 var(--paper)}
 /* Scroll reveals and motion preferences */
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
-   .reveal,.gr-crm .gr-pair,.end-stats,.end-bar,.end-cta h2,.tile,.service-panel{
+   .reveal,.gr-crm .gr-pair,.end-bar,.end-cta h2,.tile,.service-panel{
      animation:section-in linear both;animation-timeline:view();animation-range:entry 0% entry 24%;
    }
  }
