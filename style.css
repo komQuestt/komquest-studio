@@ -4010,10 +4010,10 @@ svg.q-ink[aria-hidden="true"],.at-art[aria-hidden="true"],.work-sweep[aria-hidde
   letter-spacing: -.018em;
   transition: background-color .2s, color .2s;
 }
-.cq-ai .cq-ai-pill svg { width: 1.18em; height: 1.18em; }
-.cq-ai .cq-ai-chatgpt { width:1.42em; height:1.42em; flex:none; object-fit:contain }
-.cq-ai .cq-ai-claude { color: #bf4c28; }
-.cq-ai .cq-ai-gemini { color: #265edf; }
+.cq-ai .cq-ai-pill img { flex:none; object-fit:contain; width:var(--icon-size); height:var(--icon-size) }
+.cq-ai .cq-ai-chatgpt { --icon-size:1.42em }
+.cq-ai .cq-ai-claude { --icon-size:1.22em }
+.cq-ai .cq-ai-gemini { --icon-size:1.32em }
 .cq-ai .cq-ai-help {
   min-height: 2.75rem;
   margin-top: .25rem;
@@ -4038,7 +4038,7 @@ svg.q-ink[aria-hidden="true"],.at-art[aria-hidden="true"],.work-sweep[aria-hidde
 .cq-ai .cq-ai-help {display:inline-flex;align-items:center}
 .cq-ai .cq-ai-providers>details>.cq-ai-pill {width:100%}
 .cq-ai details[open]>.cq-ai-pill {background:var(--blue);color:white}
-.cq-ai details[open] .cq-ai-gemini {color:white}
+.cq-ai details[open] .cq-ai-gemini { filter:drop-shadow(0 0 1px #fffc) }
 @media (min-width:19.501rem) {
   .cq-ai .cq-ai-providers>a {grid-row:1;grid-column:1;z-index:1}
   .cq-ai .cq-ai-providers>a:nth-child(2) {grid-column:2}
