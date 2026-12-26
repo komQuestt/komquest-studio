@@ -3730,7 +3730,7 @@ html:has(.q-directory:target,.q-results:target){scroll-behavior:auto}
 .kd-grid:has(.kd-tabs [value="alfalah-education"]:checked) .kd-site-alfalah-education,
 .kd-grid:has(.kd-tabs [value="fawad"]:checked) .kd-site-fawad{display:var(--kd-display,block);visibility:visible;--kd-enter:kd-in}
 .kd-split{top:0;bottom:0;left:50%;z-index:2;width:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px #00499660,0 0 8px #09294940}
-.kd-grip{z-index:3;top:50%;transform:translate(-50%,-50%);width:var(--grip);aspect-ratio:1.55;border-radius:100px;place-items:center;background:#fff;color:var(--blue);box-shadow:0 0 0 1px #00499640,0 2px 8px #00234533,0 5px 18px #0023451c}
+.kd-grip{z-index:3;top:50%;transform:translate(-50%,-50%);width:var(--grip);aspect-ratio:1.55;border-radius:100px;place-items:center;background:var(--blue);color:white;box-shadow:0 0 0 2px white,0 2px 6px #00163238,0 6px 16px #00234538}
 .kd-grip,.kd-slider,.kd-slider-only{display:none}
 .kd-mode{margin:0 auto 12px}
 .kd-demo:has([value="layout"]:checked) .kd-reveal{right:100%;visibility:hidden}
@@ -3749,33 +3749,33 @@ html:has(.q-directory:target,.q-results:target){scroll-behavior:auto}
  .kd-slider::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
  .kd-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:transparent;anchor-name:--kd-thumb;width:2px;height:100%;border:0;border-radius:0}
  .kd-reveal{right:anchor(--kd-thumb center,50%)}
- .kd-split{left:anchor(--kd-thumb center,50%)}
+ .kd-split{left:anchor(--kd-thumb center,50%);background:var(--gold);box-shadow:0 0 0 1px #ffffffdb,0 0 6px #001d4240}
  .kd-fill{position:absolute;pointer-events:none;top:100%;z-index:3;left:0;right:anchor(--kd-thumb center,50%);height:3px;background:var(--blue)}
  /* Keep the cue on the actual divider. The whole preview remains draggable. */
- .kd-grip{--grip:clamp(min(46px,12.5cqi),8cqi,58px);--inset:calc(var(--grip)/2 + 3px);display:grid;left:clamp(var(--inset),anchor(--kd-thumb center,50%),calc(100% - var(--inset)))}
+ .kd-grip{--grip:clamp(min(48px,16cqi),10.25cqi,68px);--inset:calc(var(--grip)/2 + 3px);display:grid;left:clamp(var(--inset),anchor(--kd-thumb center,50%),calc(100% - var(--inset)))}
  /* Let the grip shrink with the shorter side so it never obscures the full screenshot. */
  @supports (width:anchor-size(--kd-crop width)){
   .kd-reveal{anchor-name:--kd-crop}
-  .kd-grip{--visible:anchor-size(--kd-crop width,50%);left:anchor(--kd-thumb center,50%);width:clamp(0px,2 * min(var(--visible),100% - var(--visible)) - 8px,var(--grip));grid-template-columns:minmax(0,1fr);overflow:hidden}
+  .kd-grip{--visible:anchor-size(--kd-crop width,50%);left:anchor(--kd-thumb center,50%);width:clamp(0px,2 * min(var(--visible),100% - var(--visible)) - 8px,var(--grip));grid-template-columns:minmax(0,1fr)}
  }
- .kd-grip svg{width:64%;height:auto}
- .kd-grip path:first-child{--nudge:-2.5px}
- .kd-grip path:nth-child(2){--nudge:2.5px}
- .kd-slider:active~.kd-grip,.kd-slider:focus-visible~.kd-grip{background:var(--blue);color:white}
+ .kd-grip svg{width:74%;height:auto;min-width:0}
+ .kd-grip path:first-child{--nudge:-3px}
+ .kd-grip path:nth-child(2){--nudge:3px}
+ .kd-slider:active~.kd-grip,.kd-slider:focus-visible~.kd-grip{background:var(--q-navy)}
 }
 @media(hover:hover) and (pointer:fine){
  .kd-compare label:not(:has(:checked)):hover{background:#ebf1fa}
- .kd-slider:hover~.kd-grip{background:var(--blue);color:white}
+ .kd-slider:hover~.kd-grip{background:var(--q-navy)}
 }
 @media(prefers-reduced-motion:no-preference){
  .kd-grip,.kd-compare label{transition:background-color .2s,color .2s}
  .kd-grip svg{transition:scale .18s var(--ease)}
  .kd-slider:active~.kd-grip svg{scale:.9}
- @supports (animation-timeline:view()){
-  .kd-stage{view-timeline:--kd-arrival block}
-  .kd-slider:not(:active,:focus)~.kd-grip path{animation:kd-nudge linear both;animation-timeline:--kd-arrival;animation-range:entry 0% cover 48%}
-  @keyframes kd-nudge{0%,50%,100%{transform:translateX(0)}25%,75%{transform:translateX(var(--nudge))}}
- }
+ /* Hint at horizontal movement without ever moving the divider or its input. */
+ .kd-slider:not(:focus,:active)~.kd-grip::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #1262bc,0 0 0 3px #fff;animation:kd-ring 3.8s ease-out infinite}
+ .kd-slider:not(:focus,:active)~.kd-grip path:nth-child(-n+2){animation:kd-nudge 3.8s ease-in-out infinite}
+ @keyframes kd-ring{0%{opacity:0;transform:scale(1.04)}5%{opacity:.62}36%,100%{opacity:0;transform:scale(1.4,1.56)}}
+ @keyframes kd-nudge{0%,16%,33%,100%{transform:translateX(0)}8%,24%{transform:translateX(var(--nudge))}}
  .kd-screen,.kd-info>div{animation:var(--kd-enter,none) .25s var(--ease) both}
  @keyframes kd-in{from{opacity:.56}to{opacity:1}}
 }
