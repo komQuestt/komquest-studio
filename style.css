@@ -3730,28 +3730,37 @@ html:has(.q-directory:target,.q-results:target){scroll-behavior:auto}
 .kd-grid:has(.kd-tabs [value="alfalah-education"]:checked) .kd-site-alfalah-education,
 .kd-grid:has(.kd-tabs [value="fawad"]:checked) .kd-site-fawad{display:var(--kd-display,block);visibility:visible;--kd-enter:kd-in}
 .kd-split{top:0;bottom:0;left:50%;z-index:2;width:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px #00499660,0 0 8px #09294940}
-.kd-grip{z-index:3;top:calc(100% + 1.5px);left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:50%;width:var(--grip);aspect-ratio:1;place-items:center;color:var(--blue);box-shadow:0 0 0 1px #00499640,0 4px 12px #0023452b}
+.kd-grip{z-index:3;top:50%;transform:translate(-50%,-50%);width:var(--grip);aspect-ratio:1.55;border-radius:100px;place-items:center;background:#fff;color:var(--blue);box-shadow:0 0 0 1px #00499640,0 2px 8px #00234533,0 5px 18px #0023451c}
 .kd-grip,.kd-slider,.kd-slider-only{display:none}
 .kd-mode{margin:0 auto 12px}
 .kd-demo:has([value="layout"]:checked) .kd-reveal{right:100%;visibility:hidden}
 .kd-demo:has([value="design"]:checked) .kd-reveal{right:0}
 .kd-demo:has(.kd-mode :not([value="both"]):checked) .kd-split{display:none}
-.kd-guide{justify-content:space-between;align-items:center;padding:calc(var(--grip)/2 - 2px) 4% 0;height:var(--guide);pointer-events:none;font-size:clamp(14px,1.04vw,18px);font-weight:520;letter-spacing:-.02em}
+.kd-guide{justify-content:space-between;align-items:center;padding:0 4%;height:var(--guide);pointer-events:none;font-size:clamp(14px,1.04vw,18px);font-weight:520;letter-spacing:-.02em}
 .kd-guide span:nth-child(2){font-weight:450;color:#495970}
 .kd-guide span:last-child{color:var(--blue)}
 @supports (left:anchor(--kd-thumb center)) and selector(input::-webkit-slider-thumb){
  .kd-alternate{display:none}
  .kd-slider-only{display:inline}
  .kd-guide{display:flex}
- .kd-preview{--grip:clamp(40px,3.32vw,54px);--guide:calc(39px + var(--grip)/2)}
- .kd-stage{anchor-scope:--kd-thumb;overflow:clip visible;border-bottom:3px solid #c0cfe2}
+ .kd-preview{--guide:clamp(44px,3.4vw,54px)}
+ .kd-stage{anchor-scope:--kd-thumb,--kd-crop;overflow:clip visible;border-bottom:3px solid #c0cfe2}
  .kd-slider{position:absolute;display:block;z-index:4;top:0;left:-1px;width:calc(100% + 2px);max-width:none;height:calc(100% + var(--guide) + 3px);margin:0;padding:0;border:0;outline:none;appearance:none;-webkit-appearance:none;background:transparent;touch-action:pan-y pinch-zoom;direction:ltr;cursor:ew-resize}
  .kd-slider::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
  .kd-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:transparent;anchor-name:--kd-thumb;width:2px;height:100%;border:0;border-radius:0}
  .kd-reveal{right:anchor(--kd-thumb center,50%)}
  .kd-split{left:anchor(--kd-thumb center,50%)}
  .kd-fill{position:absolute;pointer-events:none;top:100%;z-index:3;left:0;right:anchor(--kd-thumb center,50%);height:3px;background:var(--blue)}
- .kd-grip{display:grid;left:clamp(calc(var(--grip)/2),anchor(--kd-thumb center,50%),calc(100% - var(--grip)/2))}
+ /* Keep the cue on the actual divider. The whole preview remains draggable. */
+ .kd-grip{--grip:clamp(min(46px,12.5cqi),8cqi,58px);--inset:calc(var(--grip)/2 + 3px);display:grid;left:clamp(var(--inset),anchor(--kd-thumb center,50%),calc(100% - var(--inset)))}
+ /* Let the grip shrink with the shorter side so it never obscures the full screenshot. */
+ @supports (width:anchor-size(--kd-crop width)){
+  .kd-reveal{anchor-name:--kd-crop}
+  .kd-grip{--visible:anchor-size(--kd-crop width,50%);left:anchor(--kd-thumb center,50%);width:clamp(0px,2 * min(var(--visible),100% - var(--visible)) - 8px,var(--grip));grid-template-columns:minmax(0,1fr);overflow:hidden}
+ }
+ .kd-grip svg{width:64%;height:auto}
+ .kd-grip path:first-child{--nudge:-2.5px}
+ .kd-grip path:nth-child(2){--nudge:2.5px}
  .kd-slider:active~.kd-grip,.kd-slider:focus-visible~.kd-grip{background:var(--blue);color:white}
 }
 @media(hover:hover) and (pointer:fine){
@@ -3760,6 +3769,13 @@ html:has(.q-directory:target,.q-results:target){scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:no-preference){
  .kd-grip,.kd-compare label{transition:background-color .2s,color .2s}
+ .kd-grip svg{transition:scale .18s var(--ease)}
+ .kd-slider:active~.kd-grip svg{scale:.9}
+ @supports (animation-timeline:view()){
+  .kd-stage{view-timeline:--kd-arrival block}
+  .kd-slider:not(:active,:focus)~.kd-grip path{animation:kd-nudge linear both;animation-timeline:--kd-arrival;animation-range:entry 0% cover 48%}
+  @keyframes kd-nudge{0%,50%,100%{transform:translateX(0)}25%,75%{transform:translateX(var(--nudge))}}
+ }
  .kd-screen,.kd-info>div{animation:var(--kd-enter,none) .25s var(--ease) both}
  @keyframes kd-in{from{opacity:.56}to{opacity:1}}
 }
@@ -3778,7 +3794,6 @@ html:has(.q-directory:target,.q-results:target){scroll-behavior:auto}
  .kd-info h3{font-size:clamp(26px,5vw,34px)}
 }
 @media(max-width:550px){
- .kd-grip svg{width:22px}
  .kd-guide{font-size:13px}
  .kd-actions .pill{gap:.8em}
 }
