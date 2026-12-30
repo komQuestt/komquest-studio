@@ -324,3 +324,132 @@
   .sw-project {break-inside:avoid;animation:none}
   .sw-progress,.sw-bypass {display:none}
 }
+
+/* The unenhanced deck still uses its original scroll track and radio buttons.
+   With a pointer we scrub the existing fan angle instead. One position feeds
+   the cards, their captions, the thumbnail strip and the scroll handoff. */
+@property --kf-hand {syntax:"<number>";inherits:false;initial-value:0}
+.k-front[data-deck] .gallery {
+  overflow:clip;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+}
+.k-front[data-deck] .reel-track {width:100%}
+.k-front[data-deck] .reel-stops {display:none}
+.k-front[data-deck] :is(.rail,.reform-ring) {animation:none;--pos:0}
+.k-front[data-deck] .poster {cursor:grab;touch-action:pan-y pinch-zoom}
+.k-front[data-deck] .poster img {-webkit-user-drag:none}
+.home .hero.k-front[data-turned] {animation-delay:0s}
+/* A very fast sequence of presses or a Home/End jump can span half a
+   revolution. Interpolate that distance without crossing the dial centre. */
+.home .hero.k-front[data-long-turn] {
+  --manual:var(--choice);
+  transition:--manual .43s cubic-bezier(.21,.72,.23,1);
+}
+.home .hero.k-front[data-grip] {
+  animation-name:none;
+  transition:none;
+  --manual:var(--kf-hand);
+  --turn-x:cos(calc(var(--kf-hand)*36deg));
+  --turn-y:sin(calc(var(--kf-hand)*36deg));
+}
+.k-front[data-grip] :is(.gallery,.poster,.kf-pick) {cursor:grabbing}
+.k-front[data-grip] .poster:hover, .k-front[data-grip] .poster:hover img {transform:none}
+.k-front[data-grip] .poster:hover .peek {transform:translateY(160%)}
+.home .k-front[data-deck]:has(.reel-control :focus-visible) {animation-play-state:paused}
+.k-front[data-deck]>.hero-foot {--manual:inherit;--advance:inherit}
+.k-front[data-deck] .reel-control {
+  --control:clamp(44px,3.28vw,56px);
+  --tile:min(var(--control),var(--base) - 26px);
+  --gap:clamp(4px,.4vw,8px);
+  --pitch:calc(var(--tile) + var(--gap));
+  --visible:5;
+  gap:clamp(9px,1vw,18px);
+  -webkit-user-select:none;
+  user-select:none;
+}
+.kf-picker {
+  position:relative;
+  width:calc(var(--visible)*var(--pitch) - var(--gap));
+  height:var(--control);
+  top:-2px;
+  cursor:grab;
+  touch-action:pan-y pinch-zoom;
+}
+.kf-window {height:100%;overflow:clip}
+.kf-centre {position:relative;width:var(--tile);height:100%;margin:auto}
+.kf-pick {
+  --from-centre:calc(mod(var(--n) - var(--manual) - var(--advance) + 5,10) - 5);
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  transform:translateX(calc(var(--from-centre)*var(--pitch)));
+  touch-action:pan-y pinch-zoom;
+}
+.kf-pick picture {display:block;pointer-events:none}
+.kf-pick img {
+  width:calc(var(--tile) - 8px);
+  height:calc(var(--tile) - 8px);
+  object-fit:cover;
+  object-position:50% 44%;
+  border-radius:8px;
+  opacity:clamp(.72,1 - abs(var(--from-centre))*.28,1);
+}
+.kf-pick:focus-visible {outline-offset:-2px}
+.kf-picker::before,.kf-picker::after {
+  content:"";
+  z-index:1;
+  position:absolute;
+  left:50%;
+  translate:-50% 0;
+  pointer-events:none;
+}
+.kf-picker::before {
+  top:calc(50% - var(--tile)*.5);
+  width:var(--tile);
+  height:var(--tile);
+  border:2px solid var(--blue);
+  border-radius:11px;
+}
+.kf-picker::after {
+  top:calc(50% + var(--tile)*.5 + 3px);
+  width:19px;
+  height:7px;
+  background:var(--gold);
+  clip-path:path("M0 3 2.4 0Q9.5 5.9 16.6 0L19 3Q9.5 10.8 0 3");
+}
+@media (hover:hover) {
+  .kf-pick:hover img {opacity:1}
+}
+/* Balance the name between the reviews and the picker in the wide layout.
+   On a stacked hero the name keeps its original left margin. */
+@media (min-width:1001px), (min-width:761px) and (aspect-ratio > 9/10) {
+  .k-front[data-deck] .kf-credit {--credit-x:clamp(-142px,calc(117px - 16vw),-6px)}
+}
+@media (max-width:1120px) {
+  .k-front[data-deck] .reel-control {--visible:3}
+}
+@media (max-width:920px) {
+  .k-front[data-deck] .reel-control {--gap:2px;gap:5px;--tile:40px}
+}
+@media (max-width:430px), (min-width:761px) and (max-width:860px) {
+  .k-front[data-deck] .reel-control {--tile:clamp(30px,calc(20vw - 40px),38px);--gap:1px;gap:3px}
+  .kf-pick img {width:calc(var(--tile) - 6px);height:calc(var(--tile) - 6px);border-radius:6px}
+  .kf-picker::before {border-radius:9px}
+}
+@media (min-width:761px) and (max-width:800px) {
+  .k-front[data-deck] .reel-control {--tile:32px}
+}
+@media (max-width:365px) {
+  .k-front[data-deck] .reel-control {--tile:30px}
+}
+@media (max-width:359px) {
+  .k-front[data-deck] .reel-control {--visible:1;--tile:40px;gap:5px}
+}
+@media (forced-colors:active) {
+  .kf-picker::before {border-color:Highlight}
+}

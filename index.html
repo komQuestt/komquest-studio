@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-UNE4rqRujnmVCDASGq9told0/ZtGlisFV1nq80Ks3iI='; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-eTdxQuFpkXyhAfiJxRVu4SSi1f/FsYwvtNeELdzRrDQ='; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web Design &amp; Branding Agency in Mangalore | KomQuest</title>
   <meta name="description" content="Meet KomQuest, a web design and branding agency in Mangalore. Explore websites, brand identities and digital campaigns for businesses in India and the GCC.">
@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight.woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=a41439f8fa">
-  <link rel="stylesheet" href="selected-work.css?v=4bd21fdfc4">
+  <link rel="stylesheet" href="selected-work.css?v=b312efcbd1">
 </head>
 <body id="top" class="home  page-index">
   <a class="skip" href="#services">Skip to services</a>
@@ -1315,6 +1315,201 @@
   else select(nearest());
   window.addEventListener('hashchange', () => {
     if (fragment() >= 0) move(fragment(), true);
+  });
+})();
+
+// Drive the original ten-card fan. The opening, automatic rotation, and
+// scroll into the next section all keep their existing CSS choreography.
+(() => {
+  const hero = document.querySelector('.home-story .hero.k-front');
+  if (!hero || !window.PointerEvent || !window.IntersectionObserver ||
+      !CSS.supports('width', 'mod(1px, 2px)')) return;
+  const gallery = hero.querySelector('.gallery');
+  const controls = hero.querySelector('.reel-control');
+  const cards = [...gallery.querySelectorAll('.poster')];
+  const count = cards.length;
+  const wrap = n => ((n % count) + count) % count;
+  const offset = n => wrap(n + count / 2) - count / 2;
+  const name = i => cards[i].closest('.slot').querySelector('.kf-credit b').textContent;
+  const picker = document.createElement('div');
+  picker.className = 'kf-picker';
+  picker.innerHTML = '<div class="kf-window"><div class="kf-centre"></div></div>';
+  const centre = picker.firstElementChild.firstElementChild;
+  const status = document.createElement('span');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  const picks = cards.map((card, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'kf-pick';
+    button.style.setProperty('--n', i);
+    button.setAttribute('aria-label', 'Show ' + name(i) + ', project ' + (i + 1) + ' of ' + count);
+    // Identical image candidates allow the browser to reuse the hero covers.
+    const cover = card.querySelector('picture').cloneNode(true);
+    cover.removeAttribute('class');
+    const img = cover.querySelector('img');
+    img.alt = '';
+    img.removeAttribute('fetchpriority');
+    button.append(cover);
+    button.addEventListener('click', () => turn(i, true));
+    centre.append(button);
+    return button;
+  });
+  const arrow = direction => {
+    const button = document.querySelector('#work .sw-' + direction).cloneNode(true);
+    button.hidden = false;
+    button.removeAttribute('aria-disabled');
+    button.setAttribute('aria-controls', 'kf-gallery');
+    button.setAttribute('aria-label', direction === 'prev' ? 'Previous featured project' : 'Next featured project');
+    button.addEventListener('click', () => step(direction === 'prev' ? -1 : 1));
+    return button;
+  };
+  gallery.id = 'kf-gallery';
+  gallery.setAttribute('aria-label', 'Featured projects. Swipe, drag or use the left and right arrow keys.');
+  gallery.setAttribute('aria-roledescription', 'carousel');
+  controls.replaceChildren(arrow('prev'), picker, arrow('next'), status);
+  hero.setAttribute('data-deck', '');
+
+  // The middle cover is the selected one, even during autoplay. Observe
+  // it without polling the animation or running a second rotation timer.
+  let current = -1, target = 0, lastTurn = -Infinity;
+  let drag, wheel, wheelEnd, blockClick = false;
+  function select(i) {
+    if (i === current) return;
+    current = i;
+    // Only deliberate turns are announced. Drop stale announcements when
+    // the clock takes over again.
+    if (i !== target && performance.now() - lastTurn > 430) status.textContent = '';
+    picks.forEach((pick, n) => {
+      if (i === n) pick.setAttribute('aria-current', 'true');
+      else pick.removeAttribute('aria-current');
+      pick.tabIndex = cards[n].tabIndex = n === i ? 0 : -1;
+      cards[n].inert = Math.abs(offset(n - i)) > 1;
+    });
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .5) select(picks.indexOf(entry.target));
+    }
+  }, {root:centre, threshold:.5});
+  picks.forEach(pick => observer.observe(pick));
+  select(0);
+
+  function position() {
+    const style = getComputedStyle(hero);
+    return Number(style.getPropertyValue('--manual')) + Number(style.getPropertyValue('--advance'));
+  }
+  // Rebase a moving card at its exact angle. The next turn starts from
+  // this point, including when a gesture interrupts an automatic change.
+  function hold(at) {
+    hero.style.setProperty('--kf-hand', at);
+    if (!hero.hasAttribute('data-grip')) hero.setAttribute('data-grip', '');
+  }
+  function turn(index, announce = false, travel) {
+    if (drag?.moved) return;
+    clearTimeout(wheelEnd);
+    wheel = null;
+    const at = position();
+    if (!hero.hasAttribute('data-grip')) hold(at);
+    // Resolve the start vector once, never once per pointer move.
+    getComputedStyle(hero).getPropertyValue('--turn-x');
+    target = wrap(index);
+    const distance = travel ?? offset(target - at);
+    const far = Math.abs(distance) > 2.5;
+    hero.toggleAttribute('data-long-turn', far);
+    hero.style.setProperty('--choice', far ? Math.round(at + distance) : target);
+    hero.setAttribute('data-turned', '');
+    hero.removeAttribute('data-grip');
+    hero.style.removeProperty('--kf-hand');
+    lastTurn = performance.now();
+    status.textContent = announce ? name(target) + ', project ' + (target + 1) + ' of ' + count : '';
+  }
+  function step(direction) {
+    const at = position();
+    // Accumulate quick presses against the last requested project. Once the
+    // turn finishes the automatic rotation is the source of truth again.
+    const pending = performance.now() - lastTurn < 430;
+    const base = pending ? target : Math.round(at);
+    turn(base + direction, true, offset(base - at) + direction);
+  }
+  function scrub(start, distance) {
+    hold(start.at + Math.max(-1, Math.min(1, distance / start.width)));
+  }
+  function finish(start, distance, quick) {
+    const threshold = Math.min(quick ? 18 : 56, start.width * .22);
+    const delta = Math.abs(distance) >= threshold ? Math.sign(distance) : 0;
+    turn(Math.round(start.at) + delta, !!delta);
+  }
+  function width(area) {
+    return area === picker ? centre.clientWidth :
+      Math.max(100, cards[0].offsetWidth * .72);
+  }
+  const surface = event => event.target.closest('.gallery, .kf-picker');
+  hero.addEventListener('pointerdown', event => {
+    blockClick = false;
+    const area = surface(event);
+    if (!area || !event.isPrimary || event.button !== 0) return;
+    drag = {area, id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp};
+  });
+  hero.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = drag.x - event.clientX;
+    if (!drag.moved) {
+      const dy = drag.y - event.clientY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      if (Math.abs(dx) <= Math.abs(dy)) { drag = null; blockClick = true; return; }
+      clearTimeout(wheelEnd);
+      wheel = null;
+      drag.at = position();
+      drag.width = width(drag.area);
+      drag.moved = true;
+      drag.area.setPointerCapture(drag.id);
+    }
+    scrub(drag, dx);
+  });
+  function release(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (event.type === 'lostpointercapture' && event.target !== drag.area) return;
+    const start = drag;
+    drag = null;
+    if (!start.moved) return;
+    blockClick = true;
+    const dx = event.type === 'pointerup' ? start.x - event.clientX : 0;
+    finish(start, dx, event.timeStamp - start.time < 260);
+  }
+  // A mouse can leave the hero before its first move. Capture taps only
+  // after the direction is known so regular card clicks still open previews.
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) window.addEventListener(type, release);
+  hero.addEventListener('click', event => {
+    if (!blockClick || !event.detail || !surface(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    blockClick = false;
+  }, true);
+  // Only take horizontal trackpad gestures. Vertical scrolling, touch
+  // panning and pinch-to-zoom are always left to the browser.
+  function glide(event) {
+    if (event.ctrlKey || drag || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    if (!wheel) wheel = {at:position(), width:width(event.currentTarget), dx:0};
+    wheel.dx += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wheel.width : 1);
+    scrub(wheel, wheel.dx);
+    clearTimeout(wheelEnd);
+    wheelEnd = setTimeout(() => finish(wheel, wheel.dx, true), 110);
+  }
+  for (const area of [gallery, picker]) {
+    area.addEventListener('dragstart', event => event.preventDefault());
+    area.addEventListener('wheel', glide, {passive:false});
+  }
+  hero.addEventListener('keydown', event => {
+    if (!event.target.closest('.gallery, .reel-control') || event.altKey || event.metaKey ||
+        event.ctrlKey || event.shiftKey || drag?.moved) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.target.closest('.poster')) gallery.focus({preventScroll:true});
+    if (event.key === 'Home' || event.key === 'End') turn(event.key === 'Home' ? 0 : count - 1, true);
+    else step(event.key === 'ArrowLeft' ? -1 : 1);
+    if (picker.contains(event.target)) picks[target].focus({preventScroll:true});
   });
 })();
 </script>
