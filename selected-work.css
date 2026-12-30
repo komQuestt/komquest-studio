@@ -1,52 +1,70 @@
-/* Homepage only. The document order is also the reading order, with
-   a plain stack of projects on phones and whenever motion is disabled. */
+/* One horizontal snap area for touch, trackpads and keyboard scrolling.
+   Every slide fits the full viewport so paging never moves the page itself. */
 .home #work.selected-work {
   --work-width:min(84%,1440px);
+  --shot:clamp(394px,calc(100svh - var(--nav-h) - 138px),min(44vw,760px));
   background:#fff;
-  padding-block:clamp(44px,5vw,90px) clamp(55px,6vw,100px);
-}
-.sw-intro, .sw-rail, .sw-progress {
-  width:var(--work-width);
-  margin-inline:auto;
+  padding-block:clamp(44px,5vw,90px) clamp(34px,3.35vw,64px);
 }
 .sw-intro {
+  width:var(--work-width);
+  margin-inline:auto;
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
   justify-content:space-between;
   gap:16px 32px;
-  margin-bottom:clamp(32px,4.5vw,76px);
+  margin-bottom:clamp(28px,3vw,54px);
 }
 .sw-intro .title {font-size:clamp(42px,5.15vw,92px)}
-.sw-intro .link {align-self:center;color:var(--blue);font-size:clamp(16px,1.2vw,21px)}
-.sw-stops,.sw-progress,.sw-bypass {display:none}
-.sw-rail {display:grid;gap:clamp(54px,7vw,118px)}
-/* Shared desktop fragment links still land on the illustrated project when
-   a phone, a short viewport or a motion preference switches to stacked rows. */
-@supports (grid-template-rows:subgrid) {
-  .sw-flow {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto)}
-  .sw-stage,.sw-stops,.sw-rail {display:grid;grid-template-rows:subgrid;grid-area:1/1/5/2}
-  .sw-stops {pointer-events:none}
-  .sw-stops span {grid-row:calc(var(--stop) + 1)}
+.sw-intro .link {position:relative;align-self:center;color:var(--blue);font-size:clamp(16px,1.2vw,21px)}
+.sw-bypass {
+  position:absolute;
+  clip-path:inset(50%);
+  padding:12px;
+  margin-left:var(--gutter);
+  background:white;
+  z-index:2;
 }
+.sw-bypass:focus {clip-path:none}
+.sw-rail {
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  outline-offset:-4px;
+  padding-block:8px;
+}
+.sw-rail::-webkit-scrollbar {display:none}
 .sw-project {
+  flex:0 0 100%;
+  min-width:0;
+  padding-inline:calc((100% - var(--work-width)) / 2);
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  scroll-margin-top:14px;
   display:grid;
   grid-template-columns:minmax(0,49%) minmax(0,1fr);
   align-items:center;
   column-gap:8%;
 }
 .sw-art {
+  justify-self:center;
   width:100%;
+  height:var(--shot);
+  max-width:calc(var(--shot) * 1.1);
   display:block;
   overflow:hidden;
   border-radius:clamp(9px,1vw,18px);
   background:#edf2f8;
-  aspect-ratio:1;
 }
-.sw-art img {display:block;width:100%;height:100%;object-fit:cover}
-.sw-aironex img {object-position:50% 31%}
-.sw-marki img {object-position:50% 74%}
-.sw-ids img {object-position:50% 46%}
+.sw-art img {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sw-aironex .sw-art img {object-position:50% 28%}
+.sw-marki .sw-art {max-width:calc(var(--shot) * .765)}
+.sw-marki .sw-art img {object-position:50% 0}
+.sw-ids .sw-art img {object-position:50% 46%}
 .sw-copy {max-width:31rem;display:flex;flex-direction:column;align-items:flex-start}
 .sw-type {
   color:var(--blue);
@@ -114,158 +132,133 @@
 }
 .sw-links .link {align-self:center;font-weight:575;position:relative}
 .sw-links .link::before,.sw-intro .link::before {content:"";position:absolute;inset:-12px -3px}
-.sw-intro .link {position:relative}
 .sw-visit {display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
 .sw-visit:is(:hover,:focus-visible) {color:var(--blue);text-decoration:underline;text-underline-offset:.26em}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .sw-art img {transition:transform .65s var(--ease)}
-  .sw-art:hover img {transform:scale(1.025)}
-}
 
-/* Keep the opening picture and the story together. The sticky area is
-   driven by page scroll, never a timer, wheel listener or gesture trap. */
-@supports (view-timeline-name:--project-journey) and (animation-timeline:--project-journey) and (animation-range:contain 0% contain 100%) and (view-timeline-inset:1px 0) {
-  @media screen and (min-width:960px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
-    .home #work.selected-work {
-      --screen:calc(100svh - var(--nav-h));
-      --shot:min(75svh,calc(var(--screen) - 92px),56vw,820px);
-      padding-bottom:clamp(20px,2.5vw,48px);
+.sw-rail[data-swipe] {
+  cursor:grab;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.sw-rail[data-free] {scroll-snap-type:none}
+.sw-rail[data-dragging],.sw-rail[data-dragging] * {cursor:grabbing}
+.sw-rail[data-swipe] .sw-art {cursor:inherit}
+.sw-rail[data-swipe] .sw-art,.sw-rail[data-swipe] a {-webkit-user-drag:none}
+.sw-rail[data-dragging] .sw-art img {transform:none}
+
+/* A compact row of actual project covers, with the same circular controls
+   as the homepage hero and a small gold arc from the KomQuest mark. */
+.sw-progress {
+  --control:clamp(44px,3.4vw,58px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(16px,1.85vw,32px);
+  margin:clamp(18px,2vw,38px) auto 0;
+  width:fit-content;
+  max-width:100%;
+}
+.sw-step.circle {width:var(--control);height:var(--control);border-color:#b3c3d6;color:var(--blue)}
+.sw-step.circle svg {width:45%;height:45%}
+.sw-prev svg {transform:rotate(180deg)}
+.sw-step[aria-disabled=true] {color:#8e9db0;border-color:#d9e0e9;background:white;cursor:default;transform:none}
+.sw-picker {
+  --gap:clamp(5px,.6vw,12px);
+  --step:calc(var(--control) + var(--gap));
+  display:flex;
+  align-items:center;
+  gap:var(--gap);
+  position:relative;
+}
+.sw-rail[data-swipe] + .sw-progress .sw-picker {
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.sw-rail[data-dragging] + .sw-progress .sw-picker a {cursor:grabbing}
+.sw-picker a {
+  position:relative;
+  border-radius:11px;
+  width:var(--control);
+  height:var(--control);
+  flex:none;
+  -webkit-user-drag:none;
+}
+.sw-picker img {
+  position:absolute;
+  inset:4px;
+  width:calc(var(--control) - 8px);
+  height:calc(var(--control) - 8px);
+  border-radius:8px;
+  object-fit:cover;
+  object-position:50% 44%;
+  opacity:.72;
+  pointer-events:none;
+}
+.sw-picker a[href="#selected-marki"] img {object-position:50% 60%}
+.sw-picker::before,.sw-picker::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  transform:translateX(calc(var(--index, 0) * var(--step)));
+}
+.sw-picker::before {
+  top:0;
+  left:0;
+  width:var(--control);
+  height:var(--control);
+  border:2px solid var(--blue);
+  border-radius:11px;
+}
+.sw-picker::after {
+  left:calc((var(--control) - 19px) / 2);
+  top:calc(100% + 4px);
+  width:19px;
+  height:7px;
+  background:var(--gold);
+  clip-path:path("M0 3 2.4 0Q9.5 5.9 16.6 0L19 3Q9.5 10.8 0 3");
+}
+.sw-rail:not([data-swipe]) + .sw-progress .sw-picker::before,
+.sw-rail:not([data-swipe]) + .sw-progress .sw-picker::after {display:none}
+.sw-picker a:is([aria-current],:focus-visible) img {opacity:1}
+@media (hover:hover) {
+  .sw-step.circle:not([aria-disabled]):hover {color:white;background:var(--blue);border-color:var(--blue)}
+  .sw-picker a:hover img {opacity:1;transform:translateY(-2px)}
+  .sw-picker a[aria-current]:hover img {transform:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sw-picker::before,.sw-picker::after,.sw-picker img {transition:opacity .24s ease,transform .36s var(--ease)}
+  .sw-rail:not([data-swipe]) {scroll-behavior:smooth}
+  /* The ring travels with the gesture, including while reversing a swipe. */
+  @supports (timeline-scope:--sw-scroll) and (animation-timeline:--sw-scroll) {
+    .selected-work {timeline-scope:--sw-scroll}
+    .sw-rail {scroll-timeline:--sw-scroll inline}
+    .sw-picker::before,.sw-picker::after {
+      transition:none;
+      animation:sw-follow linear both;
+      animation-timeline:--sw-scroll;
     }
-    .sw-intro {margin-bottom:0}
-    .sw-bypass {
-      display:block;
-      position:absolute;
-      clip-path:inset(50%);
-      padding:12px;
-      margin-left:var(--gutter);
-      background:white;
-      z-index:2;
+    @keyframes sw-follow {
+      from {transform:translateX(0)}
+      to {transform:translateX(calc((var(--count) - 1) * var(--step)))}
     }
-    .sw-bypass:focus {clip-path:none}
-    .sw-flow {
-      display:block;
-      position:relative;
-      height:calc(var(--screen) + 450svh);
-      view-timeline:--project-journey block;
-      view-timeline-inset:var(--nav-h) 0;
-    }
-    .sw-stops {display:block;position:absolute;inset:0 0 var(--screen);pointer-events:none}
-    .sw-stops span {position:absolute;top:calc(100% * var(--stop) / 3);width:1px;height:1px}
-    .sw-stage {
-      position:sticky;
-      top:var(--nav-h);
-      height:var(--screen);
-      display:grid;
-      grid-template-rows:1fr;
-      grid-template-columns:minmax(0,1fr);
-      place-items:center;
-      padding-bottom:20px;
-      overflow:clip;
-    }
-    .sw-rail {
-      display:flex;
-      grid-area:auto;
-      gap:12%;
-      animation:sw-traverse linear both;
-      animation-timeline:--project-journey;
-      animation-range:contain 0% contain 100%;
-    }
+  }
+  @supports (animation-timeline:view(inline)) {
     .sw-project {
-      flex:0 0 100%;
-      min-width:0;
-      animation:var(--fade) linear both;
-      animation-timeline:--project-journey;
-      animation-range:contain 0% contain 100%;
+      animation:sw-focus linear both;
+      animation-timeline:view(inline);
     }
-    .sw-project:nth-child(1) {--fade:sw-cover}
-    .sw-project:nth-child(2) {--fade:sw-identity}
-    .sw-project:nth-child(3) {--fade:sw-campaign}
-    .sw-project:nth-child(4) {--fade:sw-campus}
-    .sw-art {
-      height:var(--shot);
-      max-width:calc(var(--shot) * 1.1);
-      aspect-ratio:auto;
-      justify-self:center;
-    }
-    .sw-marki .sw-art {max-width:calc(var(--shot) * .765)}
-    .sw-marki .sw-art img {object-position:50% 0}
-    .sw-aironex .sw-art img {object-position:50% 28%}
-    .sw-progress {
-      position:absolute;
-      inset:auto 0 max(0px,calc((var(--screen) - var(--shot)) * .22 - 22px));
-      display:flex;
-      align-items:center;
-      height:44px;
-    }
-    .sw-progress::before,.sw-progress::after {
-      content:"";
-      position:absolute;
-      left:0;
-      width:100%;
-      height:clamp(7px,.68vw,11px);
-      border-radius:10px;
-      background:#eaf0f8;
-      pointer-events:none;
-    }
-    .sw-progress::after {
-      background:#90b3df;
-      transform-origin:left;
-      animation:sw-meter linear both;
-      animation-timeline:--project-journey;
-      animation-range:contain 0% contain 100%;
-    }
-    .sw-progress a {flex:1;height:100%;position:relative;z-index:1;display:grid;justify-items:center}
-    .sw-progress a span {
-      position:absolute;
-      bottom:calc(50% + 13px);
-      padding:6px 12px;
-      background:var(--blue);
-      border-radius:6px;
-      font-size:14px;
-      color:white;
-      pointer-events:none;
-      opacity:0;
-      transform:translateY(5px);
-      transition:opacity .18s,transform .2s var(--ease);
-    }
-    .sw-progress a:is(:focus-visible,:hover) span {opacity:1;transform:translateY(0)}
-    .sw-progress a:focus-visible {outline-offset:-4px;border-radius:10px}
-    .sw-progress a:focus-visible span {opacity:1;transform:translateY(0)}
-    .sw-project:has(:focus-visible) {opacity:1!important}
-    /* Pause each slide in the centre so the copy stays put while reading. */
-    @keyframes sw-traverse {
-      0%,4% {transform:translateX(0);animation-timing-function:cubic-bezier(.38,0,.62,1)}
-      29.333%,37.333% {transform:translateX(-112%);animation-timing-function:cubic-bezier(.38,0,.62,1)}
-      62.667%,70.667% {transform:translateX(-224%);animation-timing-function:cubic-bezier(.38,0,.62,1)}
-      96%,100% {transform:translateX(-336%)}
-    }
-    @keyframes sw-meter {from{transform:scaleX(.03)}to{transform:scaleX(1)}}
-    @keyframes sw-cover {
-      0%,6% {opacity:1;visibility:visible}
-      15%,26% {opacity:.1}
-      29%,100% {opacity:0;visibility:hidden}
-    }
-    @keyframes sw-identity {
-      0%,4% {opacity:0;visibility:hidden}
-      6% {opacity:.3;visibility:visible}
-      16%,39.333% {opacity:1}
-      48.333%,59.333% {opacity:.1}
-      62%,100% {opacity:0;visibility:hidden}
-    }
-    @keyframes sw-campaign {
-      0%,37.333% {opacity:0;visibility:hidden}
-      39.333% {opacity:.3;visibility:visible}
-      49.333%,72.667% {opacity:1}
-      81.667%,92.667% {opacity:.1}
-      96%,100% {opacity:0;visibility:hidden}
-    }
-    @keyframes sw-campus {
-      0%,70.667% {opacity:0;visibility:hidden}
-      72.667% {opacity:.3;visibility:visible}
-      82.667%,100% {opacity:1}
+    @keyframes sw-focus {
+      0%,100% {opacity:.22}
+      43%,57% {opacity:1}
     }
   }
 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sw-art img {transition:transform .65s var(--ease)}
+  .sw-rail:not([data-dragging]) .sw-art:hover img {transform:scale(1.025)}
+}
+
 @media (min-width:960px) and (max-height:795px) {
   .sw-copy h3 {font-size:clamp(44px,min(4.4vw,7.6svh),60px);margin-top:14px}
   .sw-lead {font-size:clamp(19px,1.4vw,22px)}
@@ -274,27 +267,60 @@
   .sw-links {margin-top:16px}
 }
 @media (max-width:959px) {
-  .home #work.selected-work {--work-width:min(88%,800px)}
+  .home #work.selected-work {--work-width:min(88%,800px);--shot:min(41vw,380px)}
   .sw-project {column-gap:6%}
   .sw-note {display:none}
   .sw-copy h3 {font-size:clamp(36px,5vw,47px)}
 }
 @media (max-width:760px) {
-  .home #work.selected-work {--work-width:min(86%,520px)}
-  .sw-intro {margin-bottom:34px;gap:14px}
+  .home #work.selected-work {--work-width:min(88%,480px);padding-block:40px}
+  .sw-intro {margin-bottom:20px;gap:14px}
   .sw-intro .title {font-size:clamp(40px,10.5vw,56px)}
-  .sw-rail {gap:38px}
-  .sw-project {grid-template-columns:minmax(0,1fr);gap:20px}
-  .sw-art {aspect-ratio:4/3}
+  .sw-project {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:20px}
+  .sw-project .sw-art {width:100%;max-width:none;height:auto;aspect-ratio:1.1;border-radius:13px}
   .sw-aironex .sw-art img {object-position:50% 25%}
-  .sw-marki .sw-art {aspect-ratio:1}
   .sw-marki .sw-art img {object-position:50% 61%}
   .sw-ids .sw-art img {object-position:50% 45%}
   .sw-type {font-size:15px}
-  .sw-copy h3 {margin-top:14px;font-size:clamp(34px,8.5vw,46px)}
+  .sw-copy h3 {margin-top:12px;font-size:clamp(32px,8.5vw,46px)}
   .sw-lead {font-size:clamp(18px,4vw,21px)}
   .sw-links {margin-top:12px}
+  .sw-progress {gap:clamp(6px,4vw - 6px,18px);margin-top:10px}
+  .sw-picker {--gap:clamp(1px,2.1vw - 5px,6px)}
+}
+/* Keep the controls in reach on short views without reducing their hit area. */
+@media (min-width:960px) and (max-height:700px) {
+  .sw-note {padding-block:16px}
+  .sw-note figcaption {margin-top:12px}
+  .sw-progress {margin-top:14px}
+}
+@media (max-width:760px) and (max-height:700px) {
+  .sw-rail {padding-block:6px}
+  .sw-project {gap:14px;scroll-margin-top:10px}
+  .sw-project .sw-art {width:min(100%,max(212px,100svh - 322px))}
+  .sw-copy h3 {margin-block:8px .2em}
+  .sw-links,.sw-progress {margin-top:6px}
+}
+@media (min-width:560px) and (max-width:959px) and (max-height:490px) {
+  .home #work.selected-work {--work-width:90%}
+  .sw-rail {padding-block:6px}
+  .sw-project {grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:5%;scroll-margin-top:6px}
+  .sw-project .sw-art {width:min(100%,max(176px,calc((100svh - 160px) * 1.1)));max-width:none;height:auto;aspect-ratio:1.1}
+  .sw-marki .sw-art img {object-position:50% 61%}
+  .sw-copy h3 {font-size:clamp(27px,5vw,40px);margin-block:6px .18em}
+  .sw-lead {font-size:clamp(16px,2.55vw,18px)}
+  .sw-links,.sw-progress {margin-top:6px}
+}
+@media (max-width:319px) {
+  .sw-progress {gap:3px}
+  .sw-picker {--gap:0px}
+}
+@media (forced-colors:active) {
+  .sw-step[aria-disabled=true] {color:GrayText}
+  .sw-picker::before {border-color:Highlight}
 }
 @media print {
-  .sw-project {break-inside:avoid}
+  .sw-rail {display:grid;overflow:visible;gap:32px}
+  .sw-project {break-inside:avoid;animation:none}
+  .sw-progress,.sw-bypass {display:none}
 }
