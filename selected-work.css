@@ -146,103 +146,92 @@
 .sw-rail[data-swipe] .sw-art,.sw-rail[data-swipe] a {-webkit-user-drag:none}
 .sw-rail[data-dragging] .sw-art img {transform:none}
 
-/* A compact row of actual project covers, with the same circular controls
-   as the homepage hero and a small gold arc from the KomQuest mark. */
+/* The two project sliders share the same 44px native hit area. The line
+   runs between the handle centres, including at the first and last stop. */
 .sw-progress {
-  --control:clamp(44px,3.4vw,58px);
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:clamp(16px,1.85vw,32px);
+  width:min(86%,clamp(330px,33vw,510px));
   margin:clamp(18px,2vw,38px) auto 0;
-  width:fit-content;
-  max-width:100%;
 }
-.sw-step.circle {width:var(--control);height:var(--control);border-color:#b3c3d6;color:var(--blue)}
-.sw-step.circle svg {width:45%;height:45%}
-.sw-prev svg {transform:rotate(180deg)}
-.sw-step[aria-disabled=true] {color:#8e9db0;border-color:#d9e0e9;background:white;cursor:default;transform:none}
-.sw-picker {
-  --gap:clamp(5px,.6vw,12px);
-  --step:calc(var(--control) + var(--gap));
-  display:flex;
+.project-slider {
+  --knob:18px;
+  --progress:0;
+  width:100%;
+  display:grid;
+  grid-template-columns:2.2ch 1fr 2.2ch;
+  gap:clamp(10px,1vw,18px);
   align-items:center;
-  gap:var(--gap);
-  position:relative;
-}
-.sw-rail[data-swipe] + .sw-progress .sw-picker {
-  touch-action:pan-y pinch-zoom;
-  -webkit-user-select:none;
+  color:#52647b;
+  font:530 clamp(14px,1.04vw,18px)/1 var(--studio-sans);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.015em;
+  text-align:right;
   user-select:none;
+  -webkit-user-select:none;
 }
-.sw-rail[data-dragging] + .sw-progress .sw-picker a {cursor:grabbing}
-.sw-picker a {
-  position:relative;
-  border-radius:11px;
-  width:var(--control);
-  height:var(--control);
-  flex:none;
-  -webkit-user-drag:none;
-}
-.sw-picker img {
+.project-slider>span:first-child {color:var(--blue);font-weight:640;text-align:left}
+.project-run {height:44px;position:relative;min-width:0}
+.project-run input {
   position:absolute;
-  inset:4px;
-  width:calc(var(--control) - 8px);
-  height:calc(var(--control) - 8px);
-  border-radius:8px;
-  object-fit:cover;
-  object-position:50% 44%;
-  opacity:.72;
-  pointer-events:none;
+  inset:0;
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  border:0;
+  opacity:0;
+  appearance:none;
+  -webkit-appearance:none;
+  cursor:pointer;
+  touch-action:pan-y pinch-zoom;
 }
-.sw-picker a[href="#selected-marki"] img {object-position:50% 60%}
-.sw-picker::before,.sw-picker::after {
+.project-run input::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:var(--knob);
+  height:var(--knob);
+  cursor:grab;
+}
+.project-run input::-moz-range-thumb {width:var(--knob);height:var(--knob);border:0;cursor:grab}
+.project-run input:active,.project-run input:active::-webkit-slider-thumb {cursor:grabbing}
+.project-run input:active::-moz-range-thumb {cursor:grabbing}
+.project-line {
+  position:absolute;
+  pointer-events:none;
+  inset:calc(50% - 2px) calc(var(--knob)*.5) auto;
+  height:4px;
+  border-radius:99px;
+  background:#d1deee;
+}
+.project-fill {
+  position:absolute;
+  inset:0 auto 0 0;
+  width:calc(var(--progress)*100%);
+  border-radius:inherit;
+  background:var(--blue);
+}
+.project-fill::after {
   content:"";
   position:absolute;
-  pointer-events:none;
-  transform:translateX(calc(var(--index, 0) * var(--step)));
-}
-.sw-picker::before {
-  top:0;
-  left:0;
-  width:var(--control);
-  height:var(--control);
-  border:2px solid var(--blue);
-  border-radius:11px;
-}
-.sw-picker::after {
-  left:calc((var(--control) - 19px) / 2);
-  top:calc(100% + 4px);
-  width:19px;
-  height:7px;
+  inset:auto 0 50% auto;
+  width:var(--knob);
+  height:var(--knob);
+  border-radius:50%;
+  translate:50% 50%;
   background:var(--gold);
-  clip-path:path("M0 3 2.4 0Q9.5 5.9 16.6 0L19 3Q9.5 10.8 0 3");
+  border:3px solid white;
+  box-shadow:0 0 0 1.5px var(--blue),0 2px 5px #05234826;
 }
-.sw-rail:not([data-swipe]) + .sw-progress .sw-picker::before,
-.sw-rail:not([data-swipe]) + .sw-progress .sw-picker::after {display:none}
-.sw-picker a:is([aria-current],:focus-visible) img {opacity:1}
+.project-run:has(:focus-visible) {outline:2px solid var(--blue);outline-offset:2px;border-radius:12px}
 @media (hover:hover) {
-  .sw-step.circle:not([aria-disabled]):hover {color:white;background:var(--blue);border-color:var(--blue)}
-  .sw-picker a:hover img {opacity:1;transform:translateY(-2px)}
-  .sw-picker a[aria-current]:hover img {transform:none}
+  .project-run:hover .project-fill::after {scale:1.1}
 }
+.project-run input:active + .project-line .project-fill::after {scale:1.14}
 @media (prefers-reduced-motion:no-preference) {
-  .sw-picker::before,.sw-picker::after,.sw-picker img {transition:opacity .24s ease,transform .36s var(--ease)}
+  .project-slider:not([data-live]) .project-fill {transition:width .36s var(--ease)}
+  .project-fill::after {transition:scale .16s ease}
   .sw-rail:not([data-swipe]) {scroll-behavior:smooth}
-  /* The ring travels with the gesture, including while reversing a swipe. */
-  @supports (timeline-scope:--sw-scroll) and (animation-timeline:--sw-scroll) {
-    .selected-work {timeline-scope:--sw-scroll}
-    .sw-rail {scroll-timeline:--sw-scroll inline}
-    .sw-picker::before,.sw-picker::after {
-      transition:none;
-      animation:sw-follow linear both;
-      animation-timeline:--sw-scroll;
-    }
-    @keyframes sw-follow {
-      from {transform:translateX(0)}
-      to {transform:translateX(calc((var(--count) - 1) * var(--step)))}
-    }
-  }
   @supports (animation-timeline:view(inline)) {
     .sw-project {
       animation:sw-focus linear both;
@@ -253,6 +242,35 @@
       43%,57% {opacity:1}
     }
   }
+}
+@media (forced-colors:active) {
+  .project-line {display:none}
+  .project-run input {opacity:1;appearance:auto}
+}
+
+/* Without the controller the original project links and radio choices
+   remain available, including keyboard navigation and deep links. */
+.sw-picker {display:flex;align-items:center;gap:8px}
+.sw-picker a {padding:3px;border-radius:10px}
+.sw-picker img {width:38px;height:38px;border-radius:8px;object-fit:cover}
+.project-stops {
+  display:flex;
+  align-items:center;
+  width:100%;
+  height:44px;
+  background:linear-gradient(#c3d4e8,#c3d4e8) center / 90% 3px no-repeat;
+}
+.project-stops .reel-mark {
+  flex:1;
+  width:0;
+  height:100%;
+  cursor:pointer;
+  margin:0;
+  appearance:none;
+  background:radial-gradient(circle,var(--blue) 3px,transparent 3.5px);
+}
+.project-stops .reel-mark:checked {
+  background:radial-gradient(circle,var(--gold) 5px,white 5.5px 6.5px,var(--blue) 7px,transparent 8px);
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .sw-art img {transition:transform .65s var(--ease)}
@@ -285,8 +303,7 @@
   .sw-copy h3 {margin-top:12px;font-size:clamp(32px,8.5vw,46px)}
   .sw-lead {font-size:clamp(18px,4vw,21px)}
   .sw-links {margin-top:12px}
-  .sw-progress {gap:clamp(6px,4vw - 6px,18px);margin-top:10px}
-  .sw-picker {--gap:clamp(1px,2.1vw - 5px,6px)}
+  .sw-progress {margin-top:10px}
 }
 /* Keep the controls in reach on short views without reducing their hit area. */
 @media (min-width:960px) and (max-height:700px) {
@@ -311,23 +328,14 @@
   .sw-lead {font-size:clamp(16px,2.55vw,18px)}
   .sw-links,.sw-progress {margin-top:6px}
 }
-@media (max-width:319px) {
-  .sw-progress {gap:3px}
-  .sw-picker {--gap:0px}
-}
-@media (forced-colors:active) {
-  .sw-step[aria-disabled=true] {color:GrayText}
-  .sw-picker::before {border-color:Highlight}
-}
 @media print {
   .sw-rail {display:grid;overflow:visible;gap:32px}
   .sw-project {break-inside:avoid;animation:none}
   .sw-progress,.sw-bypass {display:none}
 }
 
-/* The unenhanced deck still uses its original scroll track and radio buttons.
-   With a pointer we scrub the existing fan angle instead. One position feeds
-   the cards, their captions, the thumbnail strip and the scroll handoff. */
+/* Reuse the original scroll stops to detect the front card without
+   sampling the animation frame by frame. They carry no extra images. */
 @property --kf-hand {syntax:"<number>";inherits:false;initial-value:0}
 .k-front[data-deck] .gallery {
   overflow:clip;
@@ -335,7 +343,20 @@
   -webkit-user-select:none;
 }
 .k-front[data-deck] .reel-track {width:100%}
-.k-front[data-deck] .reel-stops {display:none}
+.k-front[data-deck] .reel-stops {
+  display:block;
+  inset:0 auto auto 0;
+  width:100px;
+  height:2px;
+  overflow:clip;
+  contain:strict;
+}
+.k-front[data-deck] .reel-stops i {
+  position:absolute;
+  inset:0;
+  scroll-snap-align:none;
+  transform:translateX(calc((mod(var(--n) - var(--manual) - var(--advance) + 5,10) - 5)*100%));
+}
 .k-front[data-deck] :is(.rail,.reform-ring) {animation:none;--pos:0}
 .k-front[data-deck] .poster {cursor:grab;touch-action:pan-y pinch-zoom}
 .k-front[data-deck] .poster img {-webkit-user-drag:none}
@@ -353,103 +374,21 @@
   --turn-x:cos(calc(var(--kf-hand)*36deg));
   --turn-y:sin(calc(var(--kf-hand)*36deg));
 }
-.k-front[data-grip] :is(.gallery,.poster,.kf-pick) {cursor:grabbing}
+.k-front[data-grip] :is(.gallery,.poster) {cursor:grabbing}
 .k-front[data-grip] .poster:hover, .k-front[data-grip] .poster:hover img {transform:none}
 .k-front[data-grip] .poster:hover .peek {transform:translateY(160%)}
-.home .k-front[data-deck]:has(.reel-control :focus-visible) {animation-play-state:paused}
-.k-front[data-deck]>.hero-foot {--manual:inherit;--advance:inherit}
-.k-front[data-deck] .reel-control {
-  --control:clamp(44px,3.28vw,56px);
-  --tile:min(var(--control),var(--base) - 26px);
-  --gap:clamp(4px,.4vw,8px);
-  --pitch:calc(var(--tile) + var(--gap));
-  --visible:5;
-  gap:clamp(9px,1vw,18px);
-  -webkit-user-select:none;
-  user-select:none;
-}
-.kf-picker {
-  position:relative;
-  width:calc(var(--visible)*var(--pitch) - var(--gap));
-  height:var(--control);
-  top:-2px;
-  cursor:grab;
-  touch-action:pan-y pinch-zoom;
-}
-.kf-window {height:100%;overflow:clip}
-.kf-centre {position:relative;width:var(--tile);height:100%;margin:auto}
-.kf-pick {
-  --from-centre:calc(mod(var(--n) - var(--manual) - var(--advance) + 5,10) - 5);
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  transform:translateX(calc(var(--from-centre)*var(--pitch)));
-  touch-action:pan-y pinch-zoom;
-}
-.kf-pick picture {display:block;pointer-events:none}
-.kf-pick img {
-  width:calc(var(--tile) - 8px);
-  height:calc(var(--tile) - 8px);
-  object-fit:cover;
-  object-position:50% 44%;
-  border-radius:8px;
-  opacity:clamp(.72,1 - abs(var(--from-centre))*.28,1);
-}
-.kf-pick:focus-visible {outline-offset:-2px}
-.kf-picker::before,.kf-picker::after {
-  content:"";
-  z-index:1;
-  position:absolute;
-  left:50%;
-  translate:-50% 0;
-  pointer-events:none;
-}
-.kf-picker::before {
-  top:calc(50% - var(--tile)*.5);
-  width:var(--tile);
-  height:var(--tile);
-  border:2px solid var(--blue);
-  border-radius:11px;
-}
-.kf-picker::after {
-  top:calc(50% + var(--tile)*.5 + 3px);
-  width:19px;
-  height:7px;
-  background:var(--gold);
-  clip-path:path("M0 3 2.4 0Q9.5 5.9 16.6 0L19 3Q9.5 10.8 0 3");
-}
-@media (hover:hover) {
-  .kf-pick:hover img {opacity:1}
-}
-/* Balance the name between the reviews and the picker in the wide layout.
-   On a stacked hero the name keeps its original left margin. */
+.home .k-front[data-deck]:has(.reel-control input:is(:active,:focus-visible)) {animation-play-state:paused}
+.k-front .reel-control {width:min(24.5vw,392px)}
+/* Keep the project credit clear of the slider at narrow breakpoints. */
 @media (min-width:1001px), (min-width:761px) and (aspect-ratio > 9/10) {
-  .k-front[data-deck] .kf-credit {--credit-x:clamp(-142px,calc(117px - 16vw),-6px)}
+  .k-front .kf-credit {--credit-x:clamp(-142px,calc(117px - 16vw),-6px)}
 }
-@media (max-width:1120px) {
-  .k-front[data-deck] .reel-control {--visible:3}
-}
-@media (max-width:920px) {
-  .k-front[data-deck] .reel-control {--gap:2px;gap:5px;--tile:40px}
+@media (max-width:760px), (max-width:1000px) and (max-aspect-ratio:9/10) {
+  .k-front .reel-control {width:min(60%,calc(100% - 10.25em),360px);font-size:clamp(14px,3.7vw,18px)}
 }
 @media (max-width:430px), (min-width:761px) and (max-width:860px) {
-  .k-front[data-deck] .reel-control {--tile:clamp(30px,calc(20vw - 40px),38px);--gap:1px;gap:3px}
-  .kf-pick img {width:calc(var(--tile) - 6px);height:calc(var(--tile) - 6px);border-radius:6px}
-  .kf-picker::before {border-radius:9px}
+  .k-front .project-slider {--knob:16px;gap:6px;font-size:13px}
 }
-@media (min-width:761px) and (max-width:800px) {
-  .k-front[data-deck] .reel-control {--tile:32px}
-}
-@media (max-width:365px) {
-  .k-front[data-deck] .reel-control {--tile:30px}
-}
-@media (max-width:359px) {
-  .k-front[data-deck] .reel-control {--visible:1;--tile:40px;gap:5px}
-}
-@media (forced-colors:active) {
-  .kf-picker::before {border-color:Highlight}
+@media (max-width:345px) {
+  .k-front .reel-control {width:calc(100% - 133px)}
 }

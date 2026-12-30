@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-eTdxQuFpkXyhAfiJxRVu4SSi1f/FsYwvtNeELdzRrDQ='; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-MzSZ6joI9q1aU+kt8JCIHPdVQL95WwVoy4W8YJwjmEM='; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web Design &amp; Branding Agency in Mangalore | KomQuest</title>
   <meta name="description" content="Meet KomQuest, a web design and branding agency in Mangalore. Explore websites, brand identities and digital campaigns for businesses in India and the GCC.">
@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight.woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=a41439f8fa">
-  <link rel="stylesheet" href="selected-work.css?v=b312efcbd1">
+  <link rel="stylesheet" href="selected-work.css?v=cd3a9a9061">
 </head>
 <body id="top" class="home  page-index">
   <a class="skip" href="#services">Skip to services</a>
@@ -91,7 +91,7 @@
  </svg>
  <div class="kf-mascot"><svg class="q-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" fill="none" stroke="#0c1b40" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="qm-bob"><g transform="translate(119.33 88.65)"><g class="kq-mark" transform="scale(0.1) translate(-790.64 -739.81)"><path d="M709 85.7c-329.78,40.75 -577.5,322.02 -577.5,654.11 0,332.1 247.73,613.34 577.5,654.11 27.09,3.34 54.34,5.03 81.64,5.03 27.28,0 54.57,-1.69 81.65,-5.03 70.78,-8.75 137.76,-28.59 199.34,-57.63l-66.07 -261.86c-44.23,28.49 -94.7,48.52 -149.32,57.57 -21.65,3.57 -43.61,5.41 -65.6,5.41 -21.97,0 -43.93,-1.81 -65.59,-5.4l-5.53 -0.92c-188.99,-33.89 -326.49,-199.48 -326.49,-391.28 0,-194 140.47,-360.45 332.02,-392.19 21.66,-3.59 43.62,-5.42 65.59,-5.42 21.95,0 43.95,1.8 65.6,5.42l5.2 0.85c189.11,33.77 326.79,199.41 326.79,391.33 0,61.89 -14.32,120.95 -40,173.76 95.47,48.11 190.72,96.8 205.78,104.04 8.72,4.19 18.18,8.65 28.04,13.31 43.46,-88.17 67.73,-187.14 67.73,-291.1 0,-332.09 -247.7,-613.35 -577.48,-654.09 -27.08,-3.35 -54.37,-5.04 -81.65,-5.04 -27.3,0 -54.55,1.69 -81.64,5.02z" fill="#004996" stroke="none"/><path d="M333.43 1417.13c-11.25,-8.09 -22.21,-16.48 -32.97,-25.15 -5.67,-4.56 -14.07,-3.65 -18.65,2.01l-147.38 183.06c-4.54,5.66 -3.66,14.09 2.02,18.63 151.24,121.86 332.59,198.55 525.35,222.34 42.72,5.3 85.8,7.96 128.84,7.96 43.06,0 86.1,-2.66 128.82,-7.96 192.75,-23.8 374.15,-100.48 525.39,-222.34 5.64,-4.55 6.56,-12.97 1.98,-18.63l-147.35 -183.06c-4.57,-5.66 -13.01,-6.57 -18.64,-2.01 -10.76,8.67 -21.76,17.06 -32.96,25.15 -106.5,76.84 -230.14,125.26 -360.47,141.35 -32.07,3.95 -64.43,5.96 -96.76,5.96 -32.32,0 -64.67,-2.02 -96.77,-5.96 -130.3,-16.1 -253.95,-64.52 -360.44,-141.35z" fill="#ffa823" stroke="none"/><path d="M1462.83 1092.89c-34.33,-21.87 -87.27,-45.52 -124.93,-63.62 -27.58,-13.26 -355.25,-181.63 -371.42,-183.7l135.64 537.61c17.95,-27.79 38.57,-83.02 54.26,-117.8 8.65,-19.18 49.28,-111.59 54.56,-116.02 10.93,-9.18 208.47,-41.07 251.89,-56.46z" fill="#ffa823" stroke="none"/></g></g></g></svg></div>
 </div>
-      <div class="gallery" role="region" aria-label="Featured projects. Scroll horizontally or use the arrow keys." tabindex="0">
+      <div class="gallery" id="kf-gallery" role="region" aria-label="Featured projects. Scroll horizontally or use the arrow keys." tabindex="0">
         <div class="reel-track">
           <div class="reel-stops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="rail">
@@ -168,22 +168,27 @@
       </div>
       <div class="hero-foot">
    <div class="reel-control" role="group" aria-label="Gallery controls">
-          <div class="steps step" role="radiogroup" aria-label="Rotate projects with the arrow keys">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-1" aria-label="Position 1 of 10" autocomplete="off" checked>
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-2" aria-label="Position 2 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-3" aria-label="Position 3 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-4" aria-label="Position 4 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-5" aria-label="Position 5 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-6" aria-label="Position 6 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-7" aria-label="Position 7 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-8" aria-label="Position 8 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-9" aria-label="Position 9 of 10" autocomplete="off">
-            <input class="reel-mark" type="radio" name="project-turn" id="slide-10" aria-label="Position 10 of 10" autocomplete="off">
-            <span class="prev circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
-            <span class="count" aria-hidden="true"><span class="current">01</span><i></i>10</span>
-            <span class="next circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span>
-          </div>
+        <div class="project-stops" role="radiogroup" aria-label="Featured projects">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-1" aria-label="Aironex, project 1 of 10" autocomplete="off" checked="">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-2" aria-label="Marki, project 2 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-3" aria-label="Empact, project 3 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-4" aria-label="Gulf Line, project 4 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-5" aria-label="JAK Generation, project 5 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-6" aria-label="Indian Design School, project 6 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-7" aria-label="Go Ggrll, project 7 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-8" aria-label="Yatco, project 8 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-9" aria-label="Exelon, project 9 of 10" autocomplete="off">
+          <input class="reel-mark" type="radio" name="project-turn" id="slide-10" aria-label="ShieldSensor, project 10 of 10" autocomplete="off">
         </div>
+        <div class="project-slider" hidden>
+        <span aria-hidden="true">01</span>
+        <div class="project-run">
+          <input type="range" aria-label="Featured project" aria-controls="kf-gallery" min="1" max="10" step="1" value="1" autocomplete="off">
+          <span class="project-line" aria-hidden="true"><span class="project-fill"></span></span>
+        </div>
+        <span aria-hidden="true">10</span>
+      </div>
+      </div>
       </div>
    <div class="reform">
  <div class="reform-frame" aria-hidden="true"><div class="reform-ring"><i class="flier" style="--idx:0;--theta-n:0deg;--col:2.5;--row:-1.5;--mc:1.5;--mr:-1;--wind:1"><span class="print print-aironex" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-aironex-small.webp?v=70a0778ff9"><img src="assets/atelier/front-aironex.webp?v=f5575c93df" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-aironex" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-aironex-small.webp?v=70a0778ff9"><img src="assets/atelier/front-aironex.webp?v=f5575c93df" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:1;--theta-n:75deg;--col:-2.5;--row:0.5;--mc:-1.5;--mr:1;--wind:-1"><span class="print print-marki" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-marki-small.webp?v=f8d716336b"><img src="assets/atelier/front-marki.webp?v=dec2b53d3d" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-marki" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-marki-small.webp?v=f8d716336b"><img src="assets/atelier/front-marki.webp?v=dec2b53d3d" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:2;--theta-n:150deg;--col:-1.5;--row:1.5;--mc:-0.5;--mr:-1;--wind:1"><span class="print print-empact" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-empact-small.webp?v=4798e66d66"><img src="assets/atelier/front-empact.webp?v=142f9c43be" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-empact" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-empact-small.webp?v=4798e66d66"><img src="assets/atelier/front-empact.webp?v=142f9c43be" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:3;--theta-n:225deg;--col:-0.5;--row:-1.5;--mc:0.5;--mr:0;--wind:-1"><span class="print print-gulfline" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-gulfline-small.webp?v=1a809f180f"><img src="assets/atelier/front-gulfline.webp?v=8de3f0f3c2" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-gulfline" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-gulfline-small.webp?v=1a809f180f"><img src="assets/atelier/front-gulfline.webp?v=8de3f0f3c2" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:4;--theta-n:300deg;--col:0.5;--row:-0.5;--mc:1.5;--mr:1;--wind:1"><span class="print print-jak" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-jak-small.webp?v=27cd9123f5"><img src="assets/atelier/front-jak.webp?v=0f670350ff" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-jak" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-jak-small.webp?v=27cd9123f5"><img src="assets/atelier/front-jak.webp?v=0f670350ff" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:5;--theta-n:15deg;--col:1.5;--row:0.5;--mc:-1.5;--mr:0;--wind:-1"><span class="print print-ids" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-ids-small.webp?v=3196e15b3a"><img src="assets/atelier/front-ids.webp?v=1c0da5d41e" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-ids" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-ids-small.webp?v=3196e15b3a"><img src="assets/atelier/front-ids.webp?v=1c0da5d41e" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:6;--theta-n:90deg;--col:2.5;--row:1.5;--mc:-0.5;--mr:1;--wind:1"><span class="print print-gogrll" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-gogrll-small.webp?v=e6c6660947"><img src="assets/atelier/front-gogrll.webp?v=b190b544e7" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-gogrll" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-gogrll-small.webp?v=e6c6660947"><img src="assets/atelier/front-gogrll.webp?v=b190b544e7" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:7;--theta-n:165deg;--col:-2.5;--row:-0.5;--mc:0.5;--mr:-1;--wind:-1"><span class="print print-yatco" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-yatco-small.webp?v=0fa8470f5e"><img src="assets/atelier/front-yatco.webp?v=cdd53c1eb2" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-yatco" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-yatco-small.webp?v=0fa8470f5e"><img src="assets/atelier/front-yatco.webp?v=cdd53c1eb2" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:8;--theta-n:240deg;--col:-1.5;--row:0.5;--mc:1.5;--mr:0;--wind:1"><span class="print print-exelon" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-exelon-small.webp?v=34ead91f74"><img src="assets/atelier/front-exelon.webp?v=8d884b77bf" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-exelon" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-exelon-small.webp?v=34ead91f74"><img src="assets/atelier/front-exelon.webp?v=8d884b77bf" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier" style="--idx:9;--theta-n:315deg;--col:-0.5;--row:1.5;--mc:-1.5;--mr:-1;--wind:-1"><span class="print print-shield" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-shield-small.webp?v=a9943185e8"><img src="assets/atelier/front-shield.webp?v=fcf769987d" alt="" width="670" height="1005" decoding="async"></picture></span><span class="print reverse print-shield" aria-hidden="true"><picture class="quick-cover"><source media="(max-width:760px), (hover:none) and (max-width:1024px)" srcset="assets/atelier/front-shield-small.webp?v=a9943185e8"><img src="assets/atelier/front-shield.webp?v=fcf769987d" alt="" width="670" height="1005" decoding="async" loading="lazy"></picture></span></i><i class="flier new-fly" style="--idx:10;--theta-n:30deg;--col:0.5;--row:-1.5;--mc:-0.5;--mr:0;--wind:1"><span class="print q-flying print-social " aria-hidden="true"><img src="assets/illustrations/social-media.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Social</b></span><span class="print q-flying print-social reverse" aria-hidden="true"><img src="assets/illustrations/social-media.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Social</b></span></i><i class="flier new-fly" style="--idx:11;--theta-n:105deg;--col:1.5;--row:-0.5;--mc:0.5;--mr:1;--wind:-1"><span class="print print-fawad" aria-hidden="true"><img src="assets/showcase/fawad-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-fawad" aria-hidden="true"><img src="assets/showcase/fawad-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i><i class="flier new-fly" style="--idx:12;--theta-n:180deg;--col:2.5;--row:0.5;--mc:1.5;--mr:-1;--wind:1"><span class="print q-flying print-software " aria-hidden="true"><img src="assets/illustrations/software.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Retail</b></span><span class="print q-flying print-software reverse" aria-hidden="true"><img src="assets/illustrations/software.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Retail</b></span></i><i class="flier new-fly" style="--idx:13;--theta-n:255deg;--col:-2.5;--row:-1.5;--mc:-1.5;--mr:1;--wind:-1"><span class="print q-flying print-brand " aria-hidden="true"><img src="assets/illustrations/branding.svg?v=9cef4ad286#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Brand</b></span><span class="print q-flying print-brand reverse" aria-hidden="true"><img src="assets/illustrations/branding.svg?v=9cef4ad286#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Brand</b></span></i><i class="flier new-fly" style="--idx:14;--theta-n:330deg;--col:-1.5;--row:-0.5;--mc:-0.5;--mr:-1;--wind:1"><span class="print print-alfalah-education" aria-hidden="true"><img src="assets/showcase/alfalah-education-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-alfalah-education" aria-hidden="true"><img src="assets/showcase/alfalah-education-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i><i class="flier new-fly" style="--idx:15;--theta-n:45deg;--col:-0.5;--row:0.5;--mc:0.5;--mr:0;--wind:-1"><span class="print q-flying print-mail " aria-hidden="true"><img src="assets/illustrations/business-email.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Mail</b></span><span class="print q-flying print-mail reverse" aria-hidden="true"><img src="assets/illustrations/business-email.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Mail</b></span></i><i class="flier new-fly" style="--idx:16;--theta-n:120deg;--col:0.5;--row:1.5;--mc:1.5;--mr:1;--wind:1"><span class="print print-table-four" aria-hidden="true"><img src="assets/showcase/table-four-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-table-four" aria-hidden="true"><img src="assets/showcase/table-four-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i><i class="flier new-fly" style="--idx:17;--theta-n:195deg;--col:1.5;--row:-1.5;--mc:-1.5;--mr:0;--wind:-1"><span class="print q-flying print-ads " aria-hidden="true"><img src="assets/illustrations/digital-ads.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Ads</b></span><span class="print q-flying print-ads reverse" aria-hidden="true"><img src="assets/illustrations/digital-ads.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Ads</b></span></i><i class="flier new-fly" style="--idx:18;--theta-n:270deg;--col:2.5;--row:-0.5;--mc:-0.5;--mr:1;--wind:1"><span class="print q-flying print-web " aria-hidden="true"><img src="assets/illustrations/web-services.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Web</b></span><span class="print q-flying print-web reverse" aria-hidden="true"><img src="assets/illustrations/web-services.svg#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Web</b></span></i><i class="flier new-fly" style="--idx:19;--theta-n:345deg;--col:-2.5;--row:1.5;--mc:0.5;--mr:-1;--wind:-1"><span class="print q-flying print-flow " aria-hidden="true"><img src="assets/illustrations/kommo-crm.svg?v=ceec977496#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Flow</b></span><span class="print q-flying print-flow reverse" aria-hidden="true"><img src="assets/illustrations/kommo-crm.svg?v=ceec977496#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Flow</b></span></i><i class="flier new-fly" style="--idx:20;--theta-n:60deg;--col:-1.5;--row:-1.5;--mc:1.5;--mr:0;--wind:1"><span class="print print-aironex" aria-hidden="true"><img src="assets/showcase/aironex-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-aironex" aria-hidden="true"><img src="assets/showcase/aironex-small.webp" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i><i class="flier new-fly" style="--idx:21;--theta-n:135deg;--col:-0.5;--row:-0.5;--mc:-1.5;--mr:-1;--wind:-1"><span class="print q-flying print-search " aria-hidden="true"><img src="assets/illustrations/seo.svg?v=7cad297a53#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Search</b></span><span class="print q-flying print-search reverse" aria-hidden="true"><img src="assets/illustrations/seo.svg?v=7cad297a53#still" alt="" width="480" height="440" decoding="async" loading="lazy"><b aria-hidden="true">Search</b></span></i><i class="flier new-fly" style="--idx:22;--theta-n:210deg;--col:0.5;--row:0.5;--mc:-0.5;--mr:0;--wind:1"><span class="print print-empact" aria-hidden="true"><img src="assets/showcase/empact-small.webp?v=24cb6d2eeb" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-empact" aria-hidden="true"><img src="assets/showcase/empact-small.webp?v=24cb6d2eeb" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i><i class="flier new-fly" style="--idx:23;--theta-n:285deg;--col:1.5;--row:1.5;--mc:0.5;--mr:1;--wind:-1"><span class="print print-omac" aria-hidden="true"><img src="assets/showcase/omac-small.webp?v=b20ba8f0f3" alt="" width="480" height="720" decoding="async" loading="lazy"></span><span class="print reverse print-omac" aria-hidden="true"><img src="assets/showcase/omac-small.webp?v=b20ba8f0f3" alt="" width="480" height="720" decoding="async" loading="lazy"></span></i></div></div>
@@ -270,9 +275,15 @@
         </li>
     </ol>
     <nav class="sw-progress" aria-label="Browse selected projects">
-      <button type="button" class="sw-step sw-prev circle" aria-label="Previous project" aria-controls="sw-rail" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
       <div class="sw-picker"><a href="#selected-aironex" aria-label="Show Aironex, project 1 of 4"><img src="assets/showcase/aironex.webp?v=04e0019606" srcset="assets/showcase/aironex-small.webp?v=a6ff9ab67e 480w, assets/showcase/aironex.webp?v=04e0019606 1024w" sizes="52px" alt="" width="52" height="52" decoding="async" loading="lazy" draggable="false"></a><a href="#selected-gulfline" aria-label="Show Gulf Line, project 2 of 4"><img src="assets/showcase/gulfline.webp?v=777b09d363" srcset="assets/showcase/gulfline-small.webp?v=777bd90a12 480w, assets/showcase/gulfline.webp?v=777b09d363 1024w" sizes="52px" alt="" width="52" height="52" decoding="async" loading="lazy" draggable="false"></a><a href="#selected-marki" aria-label="Show Marki, project 3 of 4"><img src="assets/showcase/marki.webp?v=a274b82d62" srcset="assets/showcase/marki-small.webp?v=83751f1f2f 480w, assets/showcase/marki.webp?v=a274b82d62 1024w" sizes="52px" alt="" width="52" height="52" decoding="async" loading="lazy" draggable="false"></a><a href="#selected-ids" aria-label="Show Indian Design School, project 4 of 4"><img src="assets/showcase/ids.webp?v=5b18a13a83" srcset="assets/showcase/ids-small.webp?v=4117b0832b 480w, assets/showcase/ids.webp?v=5b18a13a83 1024w" sizes="52px" alt="" width="52" height="52" decoding="async" loading="lazy" draggable="false"></a></div>
-      <button type="button" class="sw-step sw-next circle" aria-label="Next project" aria-controls="sw-rail" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+      <div class="project-slider" hidden>
+        <span aria-hidden="true">01</span>
+        <div class="project-run">
+          <input type="range" aria-label="Selected work project" aria-controls="sw-rail" min="1" max="4" step="1" value="1" autocomplete="off">
+          <span class="project-line" aria-hidden="true"><span class="project-fill"></span></span>
+        </div>
+        <span aria-hidden="true">04</span>
+      </div>
       <span class="sr-only sw-status" role="status" aria-atomic="true"></span>
     </nav>
   </section>
@@ -1183,55 +1194,107 @@
     <a class="call" href="tel:+917204488888">Prefer to talk? &nbsp; +91 72044 88888</a>
   </section>
 <script>
-// The browser owns touch and trackpad scrolling on the slides. Capture
-// horizontal mouse drags and gestures on the smaller thumbnail strip.
+// One native range per gallery. The control moves continuously under a thumb
+// or a mouse, then settles on a whole project. Key presses always step by one.
+function projectSlider(root, labels, preview, commit) {
+  const bar = root.querySelector('.project-slider');
+  const input = bar.querySelector('input');
+  const number = bar.firstElementChild;
+  const last = labels.length - 1;
+  let pointer = null, pending, shown = -1;
+
+  function paint(at, direct) {
+    const i = Math.round(at);
+    bar.toggleAttribute('data-live', direct);
+    bar.style.setProperty('--progress', at / last);
+    if (i === shown) return;
+    shown = i;
+    number.textContent = String(i + 1).padStart(2, '0');
+    input.setAttribute('aria-valuetext', labels[i] + ', project ' + (i + 1) + ' of ' + labels.length);
+  }
+  function sync(at, direct = false) {
+    if (pointer !== null) return;
+    paint(at, direct);
+    const n = Math.round(at) + 1;
+    if (input.valueAsNumber !== n) input.value = n;
+  }
+  function finish(event) {
+    if (pointer === null || (event.pointerId != null && event.pointerId !== pointer)) return;
+    pointer = null;
+    input.step = '1';
+    if (pending == null) return;
+    const i = Math.round(pending);
+    pending = null;
+    sync(i);
+    commit(i);
+  }
+  input.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || pointer !== null) return;
+    pointer = event.pointerId;
+    input.step = 'any';
+  });
+  input.addEventListener('input', () => {
+    const at = input.valueAsNumber - 1;
+    if (pointer === null) {
+      sync(at);
+      commit(Math.round(at));
+      return;
+    }
+    pending = at;
+    paint(at, true);
+    preview(at);
+  });
+  input.addEventListener('change', finish);
+  for (const type of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(type, finish);
+  sync(0);
+  bar.hidden = false;
+  return {sync, get active() { return pointer !== null; }};
+}
+
+// Let touch and trackpads scroll the full-width slides natively. Mouse
+// drags and the slider temporarily release snap until the gesture ends.
 (() => {
   const section = document.querySelector('#work.selected-work');
   const rail = section.querySelector('.sw-rail');
   const slides = [...rail.children];
-  const picker = section.querySelector('.sw-picker');
-  const picks = [...picker.children];
-  const prev = section.querySelector('.sw-prev');
-  const next = section.querySelector('.sw-next');
   const status = section.querySelector('.sw-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const last = slides.length - 1;
   const clamp = i => Math.max(0, Math.min(last, i));
   const stride = () => (rail.scrollWidth - rail.clientWidth) / last;
-  const nearest = () => clamp(Math.round(rail.scrollLeft / stride()) || 0);
+  const position = () => clamp(rail.scrollLeft / stride() || 0);
+  const nearest = () => Math.round(position());
   const fragment = () => slides.findIndex(slide => '#' + slide.id === location.hash);
+  const names = slides.map(slide => slide.querySelector('h3').textContent);
   let current = -1, drag, timer, blockClick = false;
+  const slider = projectSlider(section, names, at => {
+    rail.setAttribute('data-free', '');
+    rail.scrollLeft = stride() * at;
+  }, move);
+  section.querySelector('.sw-picker').hidden = true;
 
   function select(index) {
     if (current === index) return;
     if (slides[current]?.contains(document.activeElement)) rail.focus({preventScroll:true});
     current = index;
-    picker.style.setProperty('--index', index);
-    slides.forEach((slide, i) => {
-      slide.inert = i !== index;
-      if (i === index) picks[i].setAttribute('aria-current', 'true');
-      else picks[i].removeAttribute('aria-current');
-    });
-    for (const [step, edge] of [[prev, 0], [next, last]]) {
-      if (index === edge) step.setAttribute('aria-disabled', 'true');
-      else step.removeAttribute('aria-disabled');
-    }
-    status.textContent = slides[index].querySelector('h3').textContent + ', project ' + (index + 1) + ' of ' + slides.length;
+    slides.forEach((slide, i) => { slide.inert = i !== index; });
+    status.textContent = section.querySelector('.project-slider').contains(document.activeElement)
+      ? '' : names[index] + ', project ' + (index + 1) + ' of ' + slides.length;
   }
 
-  // Wait for the browser to finish snapping. A click during smooth scrolling
-  // starts from the requested destination, never from an in-between frame.
   function settled() {
     clearTimeout(timer);
-    if (drag?.moved) return;
+    if (drag?.moved || slider.active) return;
     rail.removeAttribute('data-free');
     select(nearest());
+    slider.sync(current);
     const shared = fragment();
     if (shared >= 0 && shared !== current) {
-      history.replaceState(history.state, '', picks[current].hash);
+      history.replaceState(history.state, '', '#' + slides[current].id);
     }
   }
   function afterScroll() {
+    if (!slider.active) slider.sync(position(), true);
     clearTimeout(timer);
     timer = setTimeout(settled, 120);
   }
@@ -1239,36 +1302,25 @@
     if (drag?.moved) return;
     select(clamp(index));
     rail.scrollTo({left: stride() * current, behavior: instant || reduced.matches ? 'instant' : 'smooth'});
-    afterScroll();
+    clearTimeout(timer);
+    timer = setTimeout(settled, 120);
   }
   rail.addEventListener('scroll', afterScroll, {passive:true});
-  prev.addEventListener('click', () => move(current - 1));
-  next.addEventListener('click', () => move(current + 1));
-  picks.forEach((link, i) => link.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    move(i);
-    history.replaceState(history.state, '', link.hash);
-  }));
-  section.addEventListener('keydown', event => {
+  rail.addEventListener('keydown', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    if (!event.target.closest('.sw-progress, .sw-rail')) return;
     const keys = {ArrowLeft:current - 1, ArrowRight:current + 1, Home:0, End:last};
     if (!Object.hasOwn(keys, event.key)) return;
     event.preventDefault();
     move(keys[event.key]);
-    if (event.target.closest('.sw-picker')) picks[current].focus({preventScroll:true});
   });
 
-  section.addEventListener('pointerdown', event => {
+  rail.addEventListener('pointerdown', event => {
     blockClick = false;
-    if (event.button !== 0 || !event.isPrimary) return;
-    const strip = event.target.closest('.sw-rail, .sw-picker');
-    if (!strip || (strip === rail && event.pointerType !== 'mouse')) return;
-    drag = {id:event.pointerId, strip, x:event.clientX, y:event.clientY, time:event.timeStamp};
+    if (event.button !== 0 || !event.isPrimary || event.pointerType !== 'mouse' || slider.active) return;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp};
   });
-  for (const strip of [rail, picker]) strip.addEventListener('dragstart', event => event.preventDefault());
-  section.addEventListener('pointermove', event => {
+  rail.addEventListener('dragstart', event => event.preventDefault());
+  rail.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id || !(event.buttons & 1)) return;
     const dx = drag.x - event.clientX;
     if (!drag.moved) {
@@ -1277,18 +1329,16 @@
       drag.moved = true;
       drag.left = rail.scrollLeft;
       drag.start = nearest();
-      const width = stride();
-      drag.width = drag.strip === rail ? width : picker.clientWidth * .6;
-      drag.scale = width / drag.width;
-      drag.strip.setPointerCapture(drag.id);
+      drag.width = stride();
+      rail.setPointerCapture(drag.id);
       rail.setAttribute('data-dragging', '');
       rail.setAttribute('data-free', '');
     }
-    rail.scrollLeft = drag.left + Math.min(drag.width, Math.max(-drag.width, dx)) * drag.scale;
+    rail.scrollLeft = drag.left + Math.min(drag.width, Math.max(-drag.width, dx));
   });
   function release(event) {
     if (!drag || event.pointerId !== drag.id) return;
-    if (event.type === 'lostpointercapture' && event.target !== drag.strip) return;
+    if (event.type === 'lostpointercapture' && event.target !== rail) return;
     const start = drag;
     drag = null;
     if (!start.moved) return;
@@ -1299,8 +1349,8 @@
     const advance = event.type === 'pointerup' && Math.abs(dx) >= threshold;
     move(advance ? start.start + Math.sign(dx) : nearest());
   }
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) section.addEventListener(type, release);
-  section.addEventListener('click', event => {
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) window.addEventListener(type, release);
+  rail.addEventListener('click', event => {
     if (blockClick && event.detail) {
       event.preventDefault();
       event.stopPropagation();
@@ -1308,11 +1358,12 @@
     }
   }, true);
 
-  picker.style.setProperty('--count', slides.length);
   rail.setAttribute('data-swipe', '');
-  prev.hidden = next.hidden = false;
   if (fragment() >= 0) move(fragment(), true);
-  else select(nearest());
+  else {
+    select(nearest());
+    slider.sync(current);
+  }
   window.addEventListener('hashchange', () => {
     if (fragment() >= 0) move(fragment(), true);
   });
@@ -1331,68 +1382,46 @@
   const wrap = n => ((n % count) + count) % count;
   const offset = n => wrap(n + count / 2) - count / 2;
   const name = i => cards[i].closest('.slot').querySelector('.kf-credit b').textContent;
-  const picker = document.createElement('div');
-  picker.className = 'kf-picker';
-  picker.innerHTML = '<div class="kf-window"><div class="kf-centre"></div></div>';
-  const centre = picker.firstElementChild.firstElementChild;
+  const stops = gallery.querySelector('.reel-stops');
+  const markers = [...stops.children];
   const status = document.createElement('span');
   status.className = 'sr-only';
   status.setAttribute('role', 'status');
-  const picks = cards.map((card, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'kf-pick';
-    button.style.setProperty('--n', i);
-    button.setAttribute('aria-label', 'Show ' + name(i) + ', project ' + (i + 1) + ' of ' + count);
-    // Identical image candidates allow the browser to reuse the hero covers.
-    const cover = card.querySelector('picture').cloneNode(true);
-    cover.removeAttribute('class');
-    const img = cover.querySelector('img');
-    img.alt = '';
-    img.removeAttribute('fetchpriority');
-    button.append(cover);
-    button.addEventListener('click', () => turn(i, true));
-    centre.append(button);
-    return button;
-  });
-  const arrow = direction => {
-    const button = document.querySelector('#work .sw-' + direction).cloneNode(true);
-    button.hidden = false;
-    button.removeAttribute('aria-disabled');
-    button.setAttribute('aria-controls', 'kf-gallery');
-    button.setAttribute('aria-label', direction === 'prev' ? 'Previous featured project' : 'Next featured project');
-    button.addEventListener('click', () => step(direction === 'prev' ? -1 : 1));
-    return button;
-  };
-  gallery.id = 'kf-gallery';
+  controls.querySelector('.project-stops').hidden = true;
+  controls.append(status);
   gallery.setAttribute('aria-label', 'Featured projects. Swipe, drag or use the left and right arrow keys.');
   gallery.setAttribute('aria-roledescription', 'carousel');
-  controls.replaceChildren(arrow('prev'), picker, arrow('next'), status);
   hero.setAttribute('data-deck', '');
 
-  // The middle cover is the selected one, even during autoplay. Observe
-  // it without polling the animation or running a second rotation timer.
   let current = -1, target = 0, lastTurn = -Infinity;
   let drag, wheel, wheelEnd, blockClick = false;
+  const slider = projectSlider(controls, cards.map((_, i) => name(i)), at => {
+    clearTimeout(wheelEnd);
+    wheel = null;
+    hold(at);
+  }, i => turn(i));
+
+  // The existing reel stops track the original CSS animation even with
+  // autoplay running. No polling loop or second slideshow clock is needed.
   function select(i) {
     if (i === current) return;
     current = i;
-    // Only deliberate turns are announced. Drop stale announcements when
-    // the clock takes over again.
+    if (!hero.hasAttribute('data-grip')) slider.sync(i);
     if (i !== target && performance.now() - lastTurn > 430) status.textContent = '';
-    picks.forEach((pick, n) => {
-      if (i === n) pick.setAttribute('aria-current', 'true');
-      else pick.removeAttribute('aria-current');
-      pick.tabIndex = cards[n].tabIndex = n === i ? 0 : -1;
-      cards[n].inert = Math.abs(offset(n - i)) > 1;
+    cards.forEach((card, n) => {
+      card.tabIndex = n === i ? 0 : -1;
+      card.inert = Math.abs(offset(n - i)) > 1;
     });
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.intersectionRatio >= .5) select(picks.indexOf(entry.target));
+      if (entry.intersectionRatio >= .5) select(markers.indexOf(entry.target));
     }
-  }, {root:centre, threshold:.5});
-  picks.forEach(pick => observer.observe(pick));
+  }, {root:stops, threshold:.5});
+  markers.forEach((marker, i) => {
+    marker.style.setProperty('--n', i);
+    observer.observe(marker);
+  });
   select(0);
 
   function position() {
@@ -1422,6 +1451,7 @@
     hero.removeAttribute('data-grip');
     hero.style.removeProperty('--kf-hand');
     lastTurn = performance.now();
+    slider.sync(target);
     status.textContent = announce ? name(target) + ', project ' + (target + 1) + ' of ' + count : '';
   }
   function step(direction) {
@@ -1433,22 +1463,22 @@
     turn(base + direction, true, offset(base - at) + direction);
   }
   function scrub(start, distance) {
-    hold(start.at + Math.max(-1, Math.min(1, distance / start.width)));
+    const at = start.at + Math.max(-1, Math.min(1, distance / start.width));
+    hold(at);
+    const value = wrap(at + .5) - .5;
+    slider.sync(Math.max(0, Math.min(count - 1, value)), true);
   }
   function finish(start, distance, quick) {
     const threshold = Math.min(quick ? 18 : 56, start.width * .22);
     const delta = Math.abs(distance) >= threshold ? Math.sign(distance) : 0;
     turn(Math.round(start.at) + delta, !!delta);
   }
-  function width(area) {
-    return area === picker ? centre.clientWidth :
-      Math.max(100, cards[0].offsetWidth * .72);
-  }
-  const surface = event => event.target.closest('.gallery, .kf-picker');
+  const width = () => Math.max(100, cards[0].offsetWidth * .72);
+  const surface = event => event.target.closest('.gallery');
   hero.addEventListener('pointerdown', event => {
     blockClick = false;
     const area = surface(event);
-    if (!area || !event.isPrimary || event.button !== 0) return;
+    if (slider.active || !area || !event.isPrimary || event.button !== 0) return;
     drag = {area, id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp};
   });
   hero.addEventListener('pointermove', event => {
@@ -1461,7 +1491,7 @@
       clearTimeout(wheelEnd);
       wheel = null;
       drag.at = position();
-      drag.width = width(drag.area);
+      drag.width = width();
       drag.moved = true;
       drag.area.setPointerCapture(drag.id);
     }
@@ -1489,27 +1519,24 @@
   // Only take horizontal trackpad gestures. Vertical scrolling, touch
   // panning and pinch-to-zoom are always left to the browser.
   function glide(event) {
-    if (event.ctrlKey || drag || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    if (event.ctrlKey || drag || slider.active || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
     event.preventDefault();
-    if (!wheel) wheel = {at:position(), width:width(event.currentTarget), dx:0};
+    if (!wheel) wheel = {at:position(), width:width(), dx:0};
     wheel.dx += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wheel.width : 1);
     scrub(wheel, wheel.dx);
     clearTimeout(wheelEnd);
     wheelEnd = setTimeout(() => finish(wheel, wheel.dx, true), 110);
   }
-  for (const area of [gallery, picker]) {
-    area.addEventListener('dragstart', event => event.preventDefault());
-    area.addEventListener('wheel', glide, {passive:false});
-  }
+  gallery.addEventListener('dragstart', event => event.preventDefault());
+  gallery.addEventListener('wheel', glide, {passive:false});
   hero.addEventListener('keydown', event => {
-    if (!event.target.closest('.gallery, .reel-control') || event.altKey || event.metaKey ||
+    if (!surface(event) || slider.active || event.altKey || event.metaKey ||
         event.ctrlKey || event.shiftKey || drag?.moved) return;
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     if (event.target.closest('.poster')) gallery.focus({preventScroll:true});
     if (event.key === 'Home' || event.key === 'End') turn(event.key === 'Home' ? 0 : count - 1, true);
     else step(event.key === 'ArrowLeft' ? -1 : 1);
-    if (picker.contains(event.target)) picks[target].focus({preventScroll:true});
   });
 })();
 </script>
